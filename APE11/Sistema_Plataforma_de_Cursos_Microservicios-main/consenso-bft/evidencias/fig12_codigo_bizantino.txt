@@ -1,0 +1,15 @@
+ 303          List<Integer> otros = new ArrayList<>(participantes);
+ 304          otros.remove(Integer.valueOf(id));
+ 305  
+ 306          // Plan de votos: el honesto envia lo mismo a todos; el bizantino, SI a unos y NO a otros.
+ 307          Map<Integer, String> plan = new TreeMap<>();
+ 308          for (int d : otros) plan.put(d, bizantino ? (rnd.nextBoolean() ? "SI" : "NO") : votoHonesto);
+ 309          if (bizantino && otros.size() >= 2 && (!plan.containsValue("SI") || !plan.containsValue("NO"))) {
+ 310              int d = otros.get(rnd.nextInt(otros.size()));
+ 311              plan.put(d, plan.get(d).equals("SI") ? "NO" : "SI");
+ 312          }
+  ....
+ 343          String decision = si >= quorum ? "SI" : no >= quorum ? "NO" : "INDECISO";
+ 344          if (bizantino) decision = rnd.nextBoolean() ? "SI" : "NO"; // puede reportar cualquier cosa
+ 345          log.log("DECISION", "R" + ronda + " " + nombre() + " recibio [" + vector + "] -> SI=" + si + " NO=" + no
+ 346                  + " (quorum " + quorum + ") -> decide " + decision);

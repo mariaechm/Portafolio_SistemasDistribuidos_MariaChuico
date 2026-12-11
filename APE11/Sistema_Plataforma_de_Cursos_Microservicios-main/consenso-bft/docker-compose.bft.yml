@@ -1,0 +1,111 @@
+# Practica 11 - Tolerancia a fallas bizantinas sobre la plataforma de cursos (LMS).
+# Agrega un nodo de consenso junto a cada microservicio. Se usa JUNTO con el compose de la raiz:
+#
+#   N = 4 (P1 ms-usuarios, P2 ms-evaluaciones, P3 ms-certificados, P7 ms-cursos):
+#     docker compose -f docker-compose.yml -f consenso-bft/docker-compose.bft.yml up -d --build
+#
+#   N = 7 (agrega P4 api-gateway, P5 ms-usuarios-r2, P6 ms-certificados-r2):
+#     docker compose -f docker-compose.yml -f consenso-bft/docker-compose.bft.yml --profile n7 up -d
+#
+# Panel web del coordinador: http://localhost:9107/panel  (sirve desde cualquier nodo 9101..9107)
+#
+# Validacion de la transaccion "Aprobar inscripcion":
+#   VALIDACION=api  -> consulta ms-usuarios (/api/v1/usuarios/me) y ms-cursos (/api/v1/cursos/{id}/validar)
+#   TRANSACCIONES   -> lista "idEstudiante|idCurso;idEstudiante|idCurso2;..." que se usa en las rondas
+#                      (sin lista se generan transacciones de prueba, que la API rechaza -> voto NO)
+# Ejemplo:
+#   VALIDACION=api TRANSACCIONES="<uuid-est>|<uuid-curso>;<uuid-est>|<uuid-curso-lleno>" docker compose ... up -d
+
+x-nodo-bft: &nodo-bft
+  build: ./consenso-bft
+  restart: unless-stopped
+  volumes:
+    - ./consenso-bft/resultados:/app/resultados   # CSV y graficas (las escribe el coordinador)
+  environment: &env-bft
+    PEERS: "1=http://bft-usuarios:9101,2=http://bft-evaluaciones:9102,3=http://bft-certificados:9103,4=http://bft-gateway:9104,5=http://bft-usuarios-r2:9105,6=http://bft-certificados-r2:9106,7=http://bft-cursos:9107"
+    VALIDACION: ${VALIDACION:-api}
+    TRANSACCIONES: ${TRANSACCIONES:-}
+    USUARIOS_URL: http://ms-usuarios:3004
+    CURSOS_URL: http://ms-cursos:8081
+
+services:
+  bft-usuarios:
+    <<: *nodo-bft
+    container_name: bft_p1_usuarios
+    environment:
+      <<: *env-bft
+      NODO_ID: "1"
+      SERVICIO: ms-usuarios
+      PUERTO: "9101"
+      SERVICIO_HEALTH_URL: http://ms-usuarios:3004/api/v1/health
+    ports: ["9101:9101"]
+
+  bft-evaluaciones:
+    <<: *nodo-bft
+    container_name: bft_p2_evaluaciones
+    environment:
+      <<: *env-bft
+      NODO_ID: "2"
+      SERVICIO: ms-evaluaciones
+      PUERTO: "9102"
+      SERVICIO_HEALTH_URL: http://ms-evaluaciones:8083/actuator/health
+    ports: ["9102:9102"]
+
+  bft-certificados:
+    <<: *nodo-bft
+    container_name: bft_p3_certificados
+    environment:
+      <<: *env-bft
+      NODO_ID: "3"
+      SERVICIO: ms-certificados
+      PUERTO: "9103"
+      SERVICIO_HEALTH_URL: http://ms-certificados:3000/health
+    ports: ["9103:9103"]
+
+  bft-cursos:
+    <<: *nodo-bft
+    container_name: bft_p7_cursos
+    environment:
+      <<: *env-bft
+      NODO_ID: "7"
+      SERVICIO: ms-cursos
+      PUERTO: "9107"
+      SERVICIO_HEALTH_URL: http://ms-cursos:8081/actuator/health
+    ports: ["9107:9107"]
+
+  # ---------- Nodos extra para N = 7 (perfil n7) ----------
+  bft-gateway:
+    <<: *nodo-bft
+    profiles: ["n7"]
+    container_name: bft_p4_gateway
+    environment:
+      <<: *env-bft
+      NODO_ID: "4"
+      SERVICIO: api-gateway
+      PUERTO: "9104"
+      SERVICIO_HEALTH_URL: http://api-gateway:4000/health
+    ports: ["9104:9104"]
+
+  bft-usuarios-r2:
+    <<: *nodo-bft
+    profiles: ["n7"]
+    container_name: bft_p5_usuarios_r2
+    environment:
+      <<: *env-bft
+      NODO_ID: "5"
+      SERVICIO: ms-usuarios-r2
+      PUERTO: "9105"
+      SERVICIO_HEALTH_URL: http://ms-usuarios:3004/api/v1/health
+    ports: ["9105:9105"]
+
+  bft-certificados-r2:
+    <<: *nodo-bft
+    profiles: ["n7"]
+    container_name: bft_p6_certificados_r2
+    environment:
+      <<: *env-bft
+      NODO_ID: "6"
+      SERVICIO: ms-certificados-r2
+      PUERTO: "9106"
+      SERVICIO_HEALTH_URL: http://ms-certificados:3000/health
+    ports: ["9106:9106"]

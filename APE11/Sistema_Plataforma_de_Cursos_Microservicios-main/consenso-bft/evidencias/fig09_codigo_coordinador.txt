@@ -1,0 +1,27 @@
+ 193          // Voto esperado = el que calculo el propio coordinador (nodo honesto)
+ 194          Map<Integer, String> propios = nodo.votos.get(r.numero);
+ 195          r.esperado = propios != null && propios.containsKey(nodo.id) ? propios.get(nodo.id) : nodo.validador.validar(r.tx);
+ 196  
+ 197          int si = 0, no = 0;
+ 198          Set<String> decisionesHonestas = new LinkedHashSet<>();
+ 199          Map<Integer, Map<Integer, String>> vistos = new TreeMap<>(); // emisor -> (receptor -> voto)
+ 200          for (int pid : part) {
+ 201              String[] rep = reps.get(pid);
+ 202              String dec = rep == null ? "SIN-REPORTE" : rep[0];
+ 203              r.decisiones.put(pid, dec);
+ 204              r.vectores.put(pid, rep == null ? "" : rep[1]);
+ 205              if (dec.equals("SI")) si++;
+ 206              if (dec.equals("NO")) no++;
+ 207              if (!bizIds.contains(pid)) decisionesHonestas.add(dec);
+ 208              if (rep != null) {
+ 209                  for (String par : rep[1].split(",")) {
+ 210                      String[] ev = par.split(":");
+ 211                      if (ev.length == 2 && !ev[1].equals("-")) {
+ 212                          int emisor = Integer.parseInt(ev[0]);
+ 213                          if (emisor != pid) vistos.computeIfAbsent(emisor, k -> new TreeMap<>()).put(pid, ev[1]);
+ 214                      }
+ 215                  }
+ 216              }
+ 217          }
+ 218          r.decisionFinal = si >= r.quorum ? "APROBADA" : no >= r.quorum ? "RECHAZADA" : "SIN CONSENSO";
+ 219  

@@ -1,0 +1,30 @@
+--- Ronda 6: Aprobar inscripcion [E-106|C-2] | N=4 f=1 quorum=3 | voto honesto: SI ---
+Nodos bizantinos: [P2 ms-evaluaciones, P3 ms-certificados]
+Votos recibidos y decision local de cada nodo:
+  P1  ms-usuarios          recibio [1:SI,2:NO,3:SI,7:SI] -> decide SI
+  P2  ms-evaluaciones      recibio [1:SI,2:SI,3:NO,7:SI] -> decide SI
+  P3  ms-certificados      recibio [1:SI,2:NO,3:SI,7:SI] -> decide SI
+  P7  ms-cursos            recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+Decision final del coordinador P7 (ms-cursos): APROBADA  (correcta)
+Nodos con votos contradictorios: [P2 ms-evaluaciones, P3 ms-certificados]
+Inconsistencias observadas:
+  ! P2 ms-evaluaciones envio SI a [P7] y NO a [P1, P3]
+  ! P3 ms-certificados envio SI a [P1, P7] y NO a [P2]
+Mensajes en la ronda: 18
+
+--- Ronda 7: Aprobar inscripcion [E-107|C-3] | N=4 f=1 quorum=3 | voto honesto: NO ---
+Nodos bizantinos: [P2 ms-evaluaciones, P3 ms-certificados]
+Votos recibidos y decision local de cada nodo:
+  P1  ms-usuarios          recibio [1:NO,2:NO,3:NO,7:NO] -> decide NO
+  P2  ms-evaluaciones      recibio [1:NO,2:NO,3:NO,7:NO] -> decide NO
+  P3  ms-certificados      recibio [1:NO,2:SI,3:NO,7:NO] -> decide NO
+  P7  ms-cursos            recibio [1:NO,2:NO,3:SI,7:NO] -> decide NO
+Decision final del coordinador P7 (ms-cursos): RECHAZADA  (correcta)
+Nodos con votos contradictorios: [P2 ms-evaluaciones, P3 ms-certificados]
+Inconsistencias observadas:
+  ! P2 ms-evaluaciones envio SI a [P3] y NO a [P1, P7]
+  ! P3 ms-certificados envio SI a [P7] y NO a [P1, P2]
+Mensajes en la ronda: 18
+
+Resultado: consenso correcto 4/5 | inconsistencias 0/5 | sin consenso 1/5 | deteccion correcta de bizantinos en 5/5 rondas | N>=3f+1: NO (4<7)
+

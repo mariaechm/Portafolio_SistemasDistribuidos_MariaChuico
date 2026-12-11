@@ -1,0 +1,4 @@
+bin/
+logs/
+resultados/*
+!resultados/.gitkeep

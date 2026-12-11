@@ -1,0 +1,28 @@
+=== PARTE 2: Consenso simple (todos los nodos honestos) ===
+=== Escenario: N=4 nodos, 0 bizantinos | f tolerable=1 | 2 rondas ===
+--- Ronda 1: Aprobar inscripcion [E-101|C-2] | N=4 f=1 quorum=3 | voto honesto: SI ---
+Nodos bizantinos: ninguno
+Votos recibidos y decision local de cada nodo:
+  P1  ms-usuarios          recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+  P2  ms-evaluaciones      recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+  P3  ms-certificados      recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+  P7  ms-cursos            recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+Decision final del coordinador P7 (ms-cursos): APROBADA  (correcta)
+Nodos con votos contradictorios: ninguno
+Inconsistencias observadas: ninguna
+Mensajes en la ronda: 18
+
+--- Ronda 2: Aprobar inscripcion [E-102|C-3] | N=4 f=1 quorum=3 | voto honesto: SI ---
+Nodos bizantinos: ninguno
+Votos recibidos y decision local de cada nodo:
+  P1  ms-usuarios          recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+  P2  ms-evaluaciones      recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+  P3  ms-certificados      recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+  P7  ms-cursos            recibio [1:SI,2:SI,3:SI,7:SI] -> decide SI
+Decision final del coordinador P7 (ms-cursos): APROBADA  (correcta)
+Nodos con votos contradictorios: ninguno
+Inconsistencias observadas: ninguna
+Mensajes en la ronda: 18
+
+Resultado: consenso correcto 2/2 | inconsistencias 0/2 | sin consenso 0/2 | deteccion correcta de bizantinos en 2/2 rondas | N>=3f+1: SI (4>=1)
+

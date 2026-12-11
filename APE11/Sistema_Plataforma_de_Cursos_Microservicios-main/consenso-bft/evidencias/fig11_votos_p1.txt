@@ -1,0 +1,8 @@
+P1 ms-usuarios | [07:56:12.341] VOTO        R1 P1 -> P7 : SI
+P1 ms-usuarios | [07:56:12.342] VOTO        R1 P1 -> P3 : SI
+P1 ms-usuarios | [07:56:12.342] VOTO        R1 P1 -> P2 : SI
+P1 ms-usuarios | [07:56:12.366] DECISION    R1 P1 recibio [1:SI,2:SI,3:SI,7:SI] -> SI=4 NO=0 (quorum 3) -> decide SI
+P1 ms-usuarios | [07:56:12.497] VOTO        R2 P1 -> P7 : SI
+P1 ms-usuarios | [07:56:12.501] VOTO        R2 P1 -> P2 : SI
+P1 ms-usuarios | [07:56:12.502] VOTO        R2 P1 -> P3 : SI
+P1 ms-usuarios | [07:56:12.510] DECISION    R2 P1 recibio [1:SI,2:SI,3:SI,7:SI] -> SI=4 NO=0 (quorum 3) -> decide SI

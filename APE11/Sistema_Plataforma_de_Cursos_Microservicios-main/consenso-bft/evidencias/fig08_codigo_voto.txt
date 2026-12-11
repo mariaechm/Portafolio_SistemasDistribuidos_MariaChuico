@@ -1,0 +1,18 @@
+ 306          // Plan de votos: el honesto envia lo mismo a todos; el bizantino, SI a unos y NO a otros.
+ 307          Map<Integer, String> plan = new TreeMap<>();
+ 308          for (int d : otros) plan.put(d, bizantino ? (rnd.nextBoolean() ? "SI" : "NO") : votoHonesto);
+ 309          if (bizantino && otros.size() >= 2 && (!plan.containsValue("SI") || !plan.containsValue("NO"))) {
+ 310              int d = otros.get(rnd.nextInt(otros.size()));
+ 311              plan.put(d, plan.get(d).equals("SI") ? "NO" : "SI");
+ 312          }
+ 313  
+ 314          for (int d : otros) {
+ 315              String v = plan.get(d);
+ 316              hilos.submit(() -> {
+ 317                  String url = d == id ? null : (peers.get(d));
+ 318                  Http.Respuesta r = url == null ? new Http.Respuesta(-1, "")
+ 319                          : Http.post(url + "/bft/voto?ronda=" + ronda + "&desde=" + id + "&voto=" + v, TIMEOUT_MENSAJE);
+ 320                  log.log("VOTO", "R" + ronda + " " + nombre() + (bizantino ? "[BIZANTINO]" : "") + " -> P" + d + " : " + v
+ 321                          + (r.ok() ? "" : "   (no entregado)"));
+ 322              });
+ 323          }

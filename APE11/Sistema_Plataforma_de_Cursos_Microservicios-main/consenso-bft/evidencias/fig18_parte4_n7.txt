@@ -1,0 +1,22 @@
+=== PARTE 4: Evaluacion de tolerancia a fallos | N=7 nodos activos, f tolerable=2 ===
+=== Escenario: N=7 nodos, 0 bizantinos | f tolerable=2 | 20 rondas ===
+Resultado: consenso correcto 20/20 | inconsistencias 0/20 | sin consenso 0/20 | deteccion correcta de bizantinos en 20/20 rondas | N>=3f+1: SI (7>=1)
+=== Escenario: N=7 nodos, 1 bizantinos P2 | f tolerable=2 | 20 rondas ===
+Resultado: consenso correcto 20/20 | inconsistencias 0/20 | sin consenso 0/20 | deteccion correcta de bizantinos en 20/20 rondas | N>=3f+1: SI (7>=4)
+=== Escenario: N=7 nodos, 2 bizantinos P2 P3 | f tolerable=2 | 20 rondas ===
+Resultado: consenso correcto 20/20 | inconsistencias 0/20 | sin consenso 0/20 | deteccion correcta de bizantinos en 20/20 rondas | N>=3f+1: SI (7>=7)
+=== Escenario: N=7 nodos, 3 bizantinos P2 P3 P4 | f tolerable=2 | 20 rondas ===
+Resultado: consenso correcto 11/20 | inconsistencias 6/20 | sin consenso 5/20 | deteccion correcta de bizantinos en 20/20 rondas | N>=3f+1: NO (7<10)
+
+ N | Bizantinos | f max | N>=3f+1  | Consenso correcto | Inconsistencias | Sin consenso | Detectados | Mensajes/ronda
+---+------------+-------+----------+-------------------+-----------------+--------------+------------+---------------
+ 4 |          0 |     1 | SI 4>=1  |  20/20  (100,0%) |   0/20  (  0,0%) |     0/20    |   20/20   | 18
+ 4 |          1 |     1 | SI 4>=4  |  20/20  (100,0%) |   0/20  (  0,0%) |     0/20    |   20/20   | 18
+ 4 |          2 |     1 | NO 4<7   |   8/20  ( 40,0%) |   9/20  ( 45,0%) |     9/20    |   20/20   | 18
+ 7 |          0 |     2 | SI 7>=1  |  20/20  (100,0%) |   0/20  (  0,0%) |     0/20    |   20/20   | 54
+ 7 |          1 |     2 | SI 7>=4  |  20/20  (100,0%) |   0/20  (  0,0%) |     0/20    |   20/20   | 54
+ 7 |          2 |     2 | SI 7>=7  |  20/20  (100,0%) |   0/20  (  0,0%) |     0/20    |   20/20   | 54
+ 7 |          3 |     2 | NO 7<10  |  11/20  ( 55,0%) |   6/20  ( 30,0%) |     5/20    |   20/20   | 54
+
+Graficas: http://localhost:9107/grafica/consenso.png y http://localhost:9107/grafica/inconsistencias.png
+Panel:    http://localhost:9107/panel

@@ -1,0 +1,88 @@
+=== PARTE 1: Recuperacion del escenario (coordinador elegido con Bully) ===
+Nodo Microservicio        Estado     Coordinador  Bizantino  Microservicio 
+P1   ms-usuarios          ACTIVO     P7           false      UP            
+P2   ms-evaluaciones      ACTIVO     P7           true       UP            
+P3   ms-certificados      ACTIVO     P7           true       UP            
+P4   api-gateway          ACTIVO     P7           false      sin-respuesta 
+P5   ms-usuarios-r2       ACTIVO     P7           false      UP            
+P6   ms-certificados-r2   ACTIVO     P7           false      UP            
+P7   ms-cursos            ACTIVO     <-- SI       false      UP            
+
+Registro de la eleccion en este nodo:
+  [07:55:58.499] ELECCION    P7 inicia ELECCION (arranque del nodo)
+  [07:55:58.500] GANA        P7 no recibe OK -> GANA la eleccion y es el nuevo COORDINADOR
+  [07:56:00.420] ELECTION    recibido de P3 -> responde OK
+  [07:56:00.438] COORDINATOR P7 -> P6   (sin respuesta: P6 inactivo)
+  [07:56:00.442] COORDINATOR P7 -> P4   (sin respuesta: P4 inactivo)
+  [07:56:00.443] COORDINATOR P7 -> P5   (sin respuesta: P5 inactivo)
+  [07:56:00.455] ELECTION    recibido de P2 -> responde OK
+  [07:56:00.469] ELECTION    recibido de P1 -> responde OK
+  [07:56:00.575] ELECCION    P7 inicia ELECCION (recibio ELECTION de P1)
+  [07:56:00.576] GANA        P7 no recibe OK -> GANA la eleccion y es el nuevo COORDINADOR
+  [07:56:00.589] COORDINATOR P7 -> P6   (sin respuesta: P6 inactivo)
+  [07:56:00.591] COORDINATOR P7 -> P4   (sin respuesta: P4 inactivo)
+  [07:56:00.599] ELECCION    P7 inicia ELECCION (recibio ELECTION de P2)
+  [07:56:00.599] GANA        P7 no recibe OK -> GANA la eleccion y es el nuevo COORDINADOR
+  [07:56:00.602] COORDINATOR P7 -> P5   (sin respuesta: P5 inactivo)
+  [07:56:00.617] COORDINATOR P7 -> P3
+  [07:56:00.621] COORDINATOR P7 -> P5   (sin respuesta: P5 inactivo)
+  [07:56:00.621] COORDINATOR P7 -> P6   (sin respuesta: P6 inactivo)
+  [07:56:00.623] COORDINATOR P7 -> P3
+  [07:56:00.623] COORDINATOR P7 -> P4   (sin respuesta: P4 inactivo)
+  [07:56:00.663] COORDINATOR P7 -> P3
+  [07:56:00.668] COORDINATOR P7 -> P2
+  [07:56:00.670] ELECTION    recibido de P2 -> responde OK
+  [07:56:00.671] COORDINATOR P7 -> P2
+  [07:56:00.673] COORDINATOR P7 -> P2
+  [07:56:00.674] ELECCION    P7 inicia ELECCION (recibio ELECTION de P2)
+  [07:56:00.674] GANA        P7 no recibe OK -> GANA la eleccion y es el nuevo COORDINADOR
+  [07:56:00.689] COORDINATOR P7 -> P1
+  [07:56:00.689] COORDINATOR P7 -> P1
+  [07:56:00.690] ELECTION    recibido de P3 -> responde OK
+  [07:56:00.691] ELECCION    P7 inicia ELECCION (recibio ELECTION de P3)
+  [07:56:00.691] GANA        P7 no recibe OK -> GANA la eleccion y es el nuevo COORDINADOR
+  [07:56:00.691] COORDINATOR P7 -> P6   (sin respuesta: P6 inactivo)
+  [07:56:00.693] COORDINATOR P7 -> P1
+  [07:56:00.696] COORDINATOR P7 -> P3
+  [07:56:00.703] COORDINATOR P7 -> P4   (sin respuesta: P4 inactivo)
+  [07:56:00.704] COORDINATOR P7 -> P5   (sin respuesta: P5 inactivo)
+  [07:56:00.705] COORDINATOR P7 -> P5   (sin respuesta: P5 inactivo)
+  [07:56:00.705] COORDINATOR P7 -> P2
+  [07:56:00.706] COORDINATOR P7 -> P3
+  [07:56:00.706] COORDINATOR P7 -> P1
+  [07:56:00.706] COORDINATOR P7 -> P4   (sin respuesta: P4 inactivo)
+  [07:56:00.706] COORDINATOR P7 -> P6   (sin respuesta: P6 inactivo)
+  [07:56:00.722] COORDINATOR P7 -> P2
+  [07:56:00.736] COORDINATOR P7 -> P1
+  [07:56:12.214] ESTADO      P7 bizantino=false
+  [07:56:42.108] ESTADO      P7 bizantino=false
+  [07:56:49.528] ESTADO      P7 bizantino=false
+  [07:56:52.743] ESTADO      P7 bizantino=false
+  [07:56:54.830] ESTADO      P7 bizantino=false
+  [07:57:02.051] ELECTION    recibido de P4 -> responde OK
+  [07:57:02.056] ELECCION    P7 inicia ELECCION (recibio ELECTION de P4)
+  [07:57:02.056] GANA        P7 no recibe OK -> GANA la eleccion y es el nuevo COORDINADOR
+  [07:57:02.063] COORDINATOR P7 -> P2
+  [07:57:02.064] COORDINATOR P7 -> P1
+  [07:57:02.065] COORDINATOR P7 -> P3
+  [07:57:02.150] COORDINATOR P7 -> P4
+  [07:57:02.319] COORDINATOR P7 -> P5
+  [07:57:02.339] ELECTION    recibido de P5 -> responde OK
+  [07:57:02.339] ELECCION    P7 inicia ELECCION (recibio ELECTION de P5)
+  [07:57:02.339] GANA        P7 no recibe OK -> GANA la eleccion y es el nuevo COORDINADOR
+  [07:57:02.346] COORDINATOR P7 -> P2
+  [07:57:02.346] COORDINATOR P7 -> P1
+  [07:57:02.347] COORDINATOR P7 -> P3
+  [07:57:02.354] COORDINATOR P7 -> P4
+  [07:57:02.387] COORDINATOR P7 -> P5
+  [07:57:02.454] COORDINATOR P7 -> P6
+  [07:57:02.454] COORDINATOR P7 -> P6
+  [07:57:02.461] ELECTION    recibido de P6 -> responde OK
+  [07:57:02.461] ELECCION    P7 inicia ELECCION (recibio ELECTION de P6)
+  [07:57:02.461] GANA        P7 no recibe OK -> GANA la eleccion y es el nuevo COORDINADOR
+  [07:57:02.465] COORDINATOR P7 -> P2
+  [07:57:02.466] COORDINATOR P7 -> P4
+  [07:57:02.466] COORDINATOR P7 -> P3
+  [07:57:02.467] COORDINATOR P7 -> P1
+  [07:57:02.468] COORDINATOR P7 -> P5
+  [07:57:02.506] COORDINATOR P7 -> P6
