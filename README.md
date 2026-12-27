@@ -32,19 +32,20 @@ flowchart LR
 
 | APE | Tema | Modalidad | Documento | Código |
 |:---:|------|:---------:|-----------|--------|
-| 1 | Arquitecturas de sistemas distribuidos | Grupal | [APE1.pdf](APE1.pdf) | No aplica |
+| 1 | Arquitecturas de sistemas distribuidos | Grupal | [APE1.pdf](APE1/APE1.pdf) | No aplica |
 | 2 | Comunicación cliente-servidor mediante archivos | Individual | [APE2/AP2_ChuicoMaria.pdf](APE2/AP2_ChuicoMaria.pdf) | [APE2/](APE2/) (en este repositorio) |
-| 3 | Sincronización: mutex, semáforos y concurrencia | Grupo 4 | [APE3_Grupo4.pdf](APE3_Grupo4.pdf) | [Repositorio del grupo](https://github.com/Carlosjosu/APE-3-Sistemas-distribuidos) |
-| 4 | Colas IPC, sockets TCP y agente de IA | Grupo 4 | [APE4_Grupo4.pdf](APE4_Grupo4.pdf) | [Repositorio del grupo](https://github.com/Michu117/Mecanismos-de-Comunicacion-InterProceso-IPC-yRed) |
-| 5 | Mensajería IoT con MQTT y RabbitMQ (Parte 1) | Grupo 4 | [APE5_Grupo4.pdf](APE5_Grupo4.pdf) | Incluido en el informe |
-| 6 | Microservicios con RabbitMQ y Spring Boot (Parte 2) | Grupo 4 | [APE6_Grupo4.pdf](APE6_Grupo4.pdf) | [Repositorio del grupo](https://github.com/Michu117/APE-6-Sistemas-Distribuidos) |
+| 3 | Sincronización: mutex, semáforos y concurrencia | Grupo 4 | [APE3_Grupo4.pdf](APE3/APE3_Grupo4.pdf) | [APE3/codigo/](APE3/codigo/) · [Repositorio del grupo](https://github.com/Carlosjosu/APE-3-Sistemas-distribuidos) |
+| 4 | Colas IPC, sockets TCP y agente de IA | Grupo 4 | [APE4_Grupo4.pdf](APE4/APE4_Grupo4.pdf) | [APE4/codigo/](APE4/codigo/) · [Repositorio del grupo](https://github.com/Michu117/Mecanismos-de-Comunicacion-InterProceso-IPC-y-Red) |
+| 5 | Mensajería IoT con MQTT y RabbitMQ (Parte 1) | Grupo 4 | [APE5_Grupo4.pdf](APE5/APE5_Grupo4.pdf) | [APE5/codigo/](APE5/codigo/) · [Repositorio del grupo](https://github.com/Carlosjosu/APE-5-Sistemas-Distribuidos) |
+| 6 | Microservicios con RabbitMQ y Spring Boot (Parte 2) | Grupo 4 | [APE6_Grupo4.pdf](APE6/APE6_Grupo4.pdf) | [APE6/codigo/](APE6/codigo/) · [Repositorio del grupo](https://github.com/Michu117/APE-6-Sistemas-Distribuidos) |
 
 > 👥 **Grupo 4:** María Chuico, Carlos Granda, Fabricio Ruiz y Juan Veintimilla.
 
 ```
 Portafolio_SistemasDistribuidos_MariaChuico/
 ├── README.md                ← este archivo
-├── APE1.pdf
+├── APE1/
+│   └── APE1.pdf
 ├── APE2/
 │   ├── AP2_ChuicoMaria.pdf  ← informe de la APE 2
 │   ├── cliente/cliente.py
@@ -53,17 +54,25 @@ Portafolio_SistemasDistribuidos_MariaChuico/
 │   └── comunicacion/        ← "canal" compartido (archivos de texto)
 │       ├── entrada_servidor.txt
 │       └── salida_servidor.txt
-├── APE3_Grupo4.pdf
-├── APE4_Grupo4.pdf
-├── APE5_Grupo4.pdf
-└── APE6_Grupo4.pdf
+├── APE3/
+│   ├── APE3_Grupo4.pdf
+│   └── codigo/
+├── APE4/
+│   ├── APE4_Grupo4.pdf
+│   └── codigo/
+├── APE5/
+│   ├── APE5_Grupo4.pdf
+│   └── codigo/
+└── APE6/
+    ├── APE6_Grupo4.pdf
+    └── codigo/
 ```
 
 ---
 
 ## 🏛️ APE 1: Análisis colaborativo de las arquitecturas principales
 
-📄 **Documento:** [APE1.pdf](APE1.pdf)  ·  📅 29 de septiembre y 2 de octubre de 2026
+📄 **Documento:** [APE1.pdf](APE1/APE1.pdf)  ·  📅 29 de septiembre y 2 de octubre de 2026
 
 **¿Qué se hizo?**
 En equipo, investigamos y comparamos las cuatro arquitecturas básicas de un sistema distribuido. Llenamos una **matriz comparativa** con la estructura, las ventajas, las desventajas, la escalabilidad y ejemplos reales de cada una. Después aplicamos lo aprendido a un **caso de estudio: Spotify**.
@@ -142,7 +151,7 @@ python cliente.py "Hola mundo"
 
 ## 🚦 APE 3: Sincronización de procesos (exclusión mutua, semáforos y concurrencia)
 
-📄 **Documento:** [APE3_Grupo4.pdf](APE3_Grupo4.pdf)  ·  💻 **Código:** [repositorio del grupo](https://github.com/Carlosjosu/APE-3-Sistemas-distribuidos)  ·  📅 6 al 9 de octubre de 2026
+📄 **Documento:** [APE3_Grupo4.pdf](APE3/APE3_Grupo4.pdf)  ·  💻 **Código:** [APE3/codigo/](APE3/codigo/) · [repositorio del grupo](https://github.com/Carlosjosu/APE-3-Sistemas-distribuidos)  ·  📅 6 al 9 de octubre de 2026
 
 **¿Qué se hizo?**
 Cuando varios **hilos** (tareas que se ejecutan al mismo tiempo) usan un mismo recurso, pueden "chocar" entre sí. Resolvimos 5 situaciones de la vida real con herramientas de sincronización:
@@ -168,7 +177,7 @@ flowchart LR
 
 ## 🛵 APE 4: Asignación de pedidos con colas IPC, sockets TCP y un agente de IA
 
-📄 **Documento:** [APE4_Grupo4.pdf](APE4_Grupo4.pdf)  ·  💻 **Código:** [repositorio del grupo](https://github.com/Michu117/Mecanismos-de-Comunicacion-InterProceso-IPC-yRed)  ·  📅 13 al 16 de octubre de 2026
+📄 **Documento:** [APE4_Grupo4.pdf](APE4/APE4_Grupo4.pdf)  ·  💻 **Código:** [APE4/codigo/](APE4/codigo/) · [repositorio del grupo](https://github.com/Michu117/Mecanismos-de-Comunicacion-InterProceso-IPC-y-Red)  ·  📅 13 al 16 de octubre de 2026
 
 **¿Qué se hizo?**
 Simulamos un sistema de **delivery**. Un programa central genera pedidos y los pasa internamente por **colas IPC** (comunicación entre procesos de una misma computadora). Luego los envía por la red con **sockets TCP** a dos *workers* (repartidores). Un **agente de IA local (Ollama)** decide a qué worker asignar cada pedido según su **carga** y su **distancia**.
@@ -190,7 +199,7 @@ flowchart LR
 
 ## 📡 APE 5: Mensajería distribuida con MQTT y RabbitMQ (Parte 1: capa IoT)
 
-📄 **Documento:** [APE5_Grupo4.pdf](APE5_Grupo4.pdf)  ·  📅 20 al 23 de octubre de 2026
+📄 **Documento:** [APE5_Grupo4.pdf](APE5/APE5_Grupo4.pdf)  ·  💻 **Código:** [APE5/codigo/](APE5/codigo/)  ·  📅 20 al 23 de octubre de 2026
 
 **¿Qué se hizo?**
 Construimos la parte "IoT" de un sistema de **monitoreo de una flota de camiones**:
@@ -214,7 +223,7 @@ flowchart LR
 
 ## 🧩 APE 6: Microservicios con RabbitMQ y Spring Boot (Parte 2)
 
-📄 **Documento:** [APE6_Grupo4.pdf](APE6_Grupo4.pdf)  ·  💻 **Código:** [repositorio del grupo](https://github.com/Michu117/APE-6-Sistemas-Distribuidos)  ·  📅 27 al 30 de octubre de 2026
+📄 **Documento:** [APE6_Grupo4.pdf](APE6/APE6_Grupo4.pdf)  ·  💻 **Código:** [APE6/codigo/](APE6/codigo/) · [repositorio del grupo](https://github.com/Michu117/APE-6-Sistemas-Distribuidos)  ·  📅 27 al 30 de octubre de 2026
 
 **¿Qué se hizo?**
 Continuamos la APE 5 y agregamos **microservicios en Java (Spring Boot)** que consumen las colas de RabbitMQ:
