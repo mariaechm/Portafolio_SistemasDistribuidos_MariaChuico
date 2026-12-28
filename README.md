@@ -1,21 +1,42 @@
-# 📚 Portafolio de Sistemas Distribuidos
+# E-portafolio de Sistemas Distribuidos
 
-**Estudiante:** María Elizabeth Chuico Medina
-**Asignatura:** Sistemas Distribuidos (6.º ciclo "A")
-**Carrera:** Computación (FEIRNNR), Universidad Nacional de Loja
-**Docente:** Ing. José O. Guamán Q.
-**Período:** septiembre a octubre de 2026
+**Actividades Práctico-Experimentales (APE) 1 a 11**
 
-Este repositorio reúne las **Actividades Práctico-Experimentales (APE)** que hice durante el ciclo. Cada APE tiene un informe en PDF, y algunas incluyen código fuente.
+| | |
+|---|---|
+| **Universidad** | Universidad Nacional de Loja (UNL) |
+| **Facultad** | Facultad de la Energía, las Industrias y los Recursos Naturales no Renovables (FEIRNNR) |
+| **Carrera** | Computación |
+| **Asignatura** | Sistemas Distribuidos |
+| **Estudiante** | María Elizabeth Chuico Medina |
+| **Ciclo y paralelo** | 6.º ciclo "A" |
+| **Docente** | Ing. José O. Guamán Q. |
+| **Período** | Septiembre a diciembre de 2026 |
 
 ---
 
-## 🤔 ¿Qué es un sistema distribuido?
+## Contenido
 
-Un **sistema distribuido** es un conjunto de programas o computadoras que trabajan juntos y se comunican enviándose **mensajes**. Para quien lo usa, todo funciona como si fuera un solo sistema.
-Algunos ejemplos cotidianos son Netflix, Spotify, WhatsApp y la banca en línea.
+1. [Presentación](#1-presentación)
+2. [Índice de prácticas](#2-índice-de-prácticas)
+3. [Estructura del repositorio](#3-estructura-del-repositorio)
+4. [Requisitos y guía rápida de ejecución](#4-requisitos-y-guía-rápida-de-ejecución)
+5. [Unidad 1: Arquitecturas y comunicación](#5-unidad-1-arquitecturas-y-comunicación)
+6. [Unidad 2: Sincronización, coordinación y tolerancia a fallos](#6-unidad-2-sincronización-coordinación-y-tolerancia-a-fallos)
+7. [Tecnologías utilizadas](#7-tecnologías-utilizadas)
+8. [Glosario](#8-glosario)
 
-En las prácticas se avanza paso a paso:
+---
+
+## 1. Presentación
+
+Un **sistema distribuido** es un conjunto de procesos o computadoras independientes que cooperan mediante el intercambio de **mensajes** y que el usuario percibe como un solo sistema.
+
+Este repositorio reúne las prácticas de la asignatura. Cada una incluye su informe en PDF y, cuando corresponde, el código fuente con las instrucciones para ejecutarlo.
+
+**Objetivo general.** Aplicar los fundamentos de los sistemas distribuidos en prácticas que se pueden ejecutar y comprobar, desde la comunicación entre dos programas hasta el consenso entre nodos con fallas.
+
+**Unidad 1:** cómo se organizan y se comunican los procesos.
 
 ```mermaid
 flowchart LR
@@ -26,69 +47,119 @@ flowchart LR
     E --> F["APE 6<br/>Microservicios<br/>Spring Boot"]
 ```
 
----
-
-## 🗂️ Índice rápido: ¿dónde está cada cosa?
-
-| APE | Tema | Modalidad | Documento | Código |
-|:---:|------|:---------:|-----------|--------|
-| 1 | Arquitecturas de sistemas distribuidos | Grupal | [APE1.pdf](APE1/APE1.pdf) | No aplica |
-| 2 | Comunicación cliente-servidor mediante archivos | Individual | [APE2/AP2_ChuicoMaria.pdf](APE2/AP2_ChuicoMaria.pdf) | [APE2/](APE2/) (en este repositorio) |
-| 3 | Sincronización: mutex, semáforos y concurrencia | Grupo 4 | [APE3_Grupo4.pdf](APE3/APE3_Grupo4.pdf) | [APE3/codigo/](APE3/codigo/) · [Repositorio del grupo](https://github.com/Carlosjosu/APE-3-Sistemas-distribuidos) |
-| 4 | Colas IPC, sockets TCP y agente de IA | Grupo 4 | [APE4_Grupo4.pdf](APE4/APE4_Grupo4.pdf) | [APE4/codigo/](APE4/codigo/) · [Repositorio del grupo](https://github.com/Michu117/Mecanismos-de-Comunicacion-InterProceso-IPC-y-Red) |
-| 5 | Mensajería IoT con MQTT y RabbitMQ (Parte 1) | Grupo 4 | [APE5_Grupo4.pdf](APE5/APE5_Grupo4.pdf) | [APE5/codigo/](APE5/codigo/) · [Repositorio del grupo](https://github.com/Carlosjosu/APE-5-Sistemas-Distribuidos) |
-| 6 | Microservicios con RabbitMQ y Spring Boot (Parte 2) | Grupo 4 | [APE6_Grupo4.pdf](APE6/APE6_Grupo4.pdf) | [APE6/codigo/](APE6/codigo/) · [Repositorio del grupo](https://github.com/Michu117/APE-6-Sistemas-Distribuidos) |
-
-> 👥 **Grupo 4:** María Chuico, Carlos Granda, Fabricio Ruiz y Juan Veintimilla.
-
-```
-Portafolio_SistemasDistribuidos_MariaChuico/
-├── README.md                ← este archivo
-├── APE1/
-│   └── APE1.pdf
-├── APE2/
-│   ├── AP2_ChuicoMaria.pdf  ← informe de la APE 2
-│   ├── cliente/cliente.py
-│   ├── servidor/servidor.py
-│   ├── servidor/estado_servidor.txt
-│   └── comunicacion/        ← "canal" compartido (archivos de texto)
-│       ├── entrada_servidor.txt
-│       └── salida_servidor.txt
-├── APE3/
-│   ├── APE3_Grupo4.pdf
-│   └── codigo/
-├── APE4/
-│   ├── APE4_Grupo4.pdf
-│   └── codigo/
-├── APE5/
-│   ├── APE5_Grupo4.pdf
-│   └── codigo/
-└── APE6/
-    ├── APE6_Grupo4.pdf
-    └── codigo/
-```
-
----
-
-## 🏛️ APE 1: Análisis colaborativo de las arquitecturas principales
-
-📄 **Documento:** [APE1.pdf](APE1/APE1.pdf)  ·  📅 29 de septiembre y 2 de octubre de 2026
-
-**¿Qué se hizo?**
-En equipo, investigamos y comparamos las cuatro arquitecturas básicas de un sistema distribuido. Llenamos una **matriz comparativa** con la estructura, las ventajas, las desventajas, la escalabilidad y ejemplos reales de cada una. Después aplicamos lo aprendido a un **caso de estudio: Spotify**.
-
-| Arquitectura | Idea principal (en simple) | Ejemplo real |
-|---|---|---|
-| **Cliente-Servidor** | Un servidor central atiende las peticiones de muchos clientes. | Netflix, tiendas en línea |
-| **Peer-to-Peer (P2P)** | Todos los equipos son iguales y comparten recursos entre sí, sin un servidor central. | BitTorrent, Bitcoin |
-| **Multicapa (N-tier)** | La aplicación se divide en capas (presentación, lógica y datos) y cada capa tiene su función. | Sistemas de matrícula, banca web |
-| **Microservicios** | La aplicación se divide en servicios pequeños e independientes que se comunican por medio de APIs. | Spotify, Uber, Amazon |
-
-**Caso de estudio: Spotify**
+**Unidad 2:** cómo se coordinan los nodos y cómo responden ante las fallas.
 
 ```mermaid
 flowchart LR
-    U["📱 Cliente<br/>(app móvil, web, Smart TV)"] -->|HTTPS| G["API Gateway"]
+    G["APE 7<br/>Algoritmos de<br/>sincronización"]
+    G --> H["APE 8<br/>Relojes<br/>(en desarrollo)"]
+    H --> I["APE 9<br/>Exclusión mutua<br/>distribuida"]
+    I --> J["APE 10<br/>Elección de<br/>coordinador"]
+    J --> K["APE 11<br/>Fallas<br/>bizantinas"]
+```
+
+---
+
+## 2. Índice de prácticas
+
+### Unidad 1
+
+| APE | Tema | Modalidad | Informe | Código | Detalle |
+|:---:|---|:---:|:---:|:---:|:---:|
+| 1 | Arquitecturas de sistemas distribuidos | Grupal | [PDF](Unidad_1/APE1/APE1.pdf) | No aplica | [Ver](#ape-1-arquitecturas-de-sistemas-distribuidos) |
+| 2 | Comunicación cliente-servidor mediante archivos | Individual | [PDF](Unidad_1/APE2/APE2_ChuicoMaria.pdf) | [Código](Unidad_1/APE2/codigo/) | [Ver](#ape-2-comunicación-cliente-servidor-mediante-archivos) |
+| 3 | Sincronización de procesos: mutex y semáforos | Grupo 4 | [PDF](Unidad_1/APE3/APE3_Grupo4.pdf) | [Código](Unidad_1/APE3/codigo/) | [Ver](#ape-3-sincronización-de-procesos) |
+| 4 | Colas IPC, sockets TCP y agente de IA | Grupo 4 | [PDF](Unidad_1/APE4/APE4_Grupo4.pdf) | [Código](Unidad_1/APE4/codigo/) | [Ver](#ape-4-colas-ipc-sockets-tcp-y-agente-de-ia) |
+| 5 | Mensajería con MQTT y RabbitMQ | Grupo 4 | [PDF](Unidad_1/APE5/APE5_Grupo4.pdf) | [Código](Unidad_1/APE5/codigo/) | [Ver](#ape-5-mensajería-con-mqtt-y-rabbitmq) |
+| 6 | Microservicios con RabbitMQ y Spring Boot | Grupo 4 | [PDF](Unidad_1/APE6/APE6_Grupo4.pdf) | [Código](Unidad_1/APE6/codigo/) | [Ver](#ape-6-microservicios-con-rabbitmq-y-spring-boot) |
+
+### Unidad 2
+
+| APE | Tema | Modalidad | Informe | Código | Detalle |
+|:---:|---|:---:|:---:|:---:|:---:|
+| 7 | Análisis comparativo de algoritmos de sincronización | Grupo 4 | [PDF](Unidad_2/APE7/APE7_Grupo4.pdf) | No aplica | [Ver](#ape-7-análisis-comparativo-de-algoritmos-de-sincronización) |
+| 8 | Sincronización de relojes | — | En desarrollo | En desarrollo | [Ver](#ape-8-sincronización-de-relojes) |
+| 9 | Exclusión mutua distribuida | Individual | [PDF](Unidad_2/APE9/APE9_ChuicoMaria.pdf) | [Código](Unidad_2/APE9/codigo/) | [Ver](#ape-9-exclusión-mutua-distribuida) |
+| 10 | Elección de coordinador con el algoritmo Bully | Individual | [PDF](Unidad_2/APE10/APE10_ChuicoMaria.pdf) | [Código](Unidad_2/APE10/codigo/) | [Ver](#ape-10-elección-de-coordinador-con-el-algoritmo-bully) |
+| 11 | Tolerancia a fallas bizantinas | Individual, sobre el proyecto final grupal | [PDF](Unidad_2/APE11/APE11_ChuicoMaria.pdf) | [Código](Unidad_2/APE11/codigo/consenso-bft/) | [Ver](#ape-11-tolerancia-a-fallas-bizantinas) |
+
+**Integrantes del Grupo 4:** María Chuico, Carlos Granda, Fabricio Ruiz y Juan Veintimilla.
+
+---
+
+## 3. Estructura del repositorio
+
+```text
+Portafolio_SistemasDistribuidos_MariaChuico/
+├── README.md
+├── Unidad_1/
+│   ├── APE1/     informe
+│   ├── APE2/     informe y código (Python)
+│   ├── APE3/     informe y código (Spring Boot y React)
+│   ├── APE4/     informe y código (Python)
+│   ├── APE5/     informe y código (Python y Docker)
+│   └── APE6/     informe y código (Spring Boot, Python y Docker)
+└── Unidad_2/
+    ├── APE7/     informe y referencias
+    ├── APE9/     informe y código (Python)
+    ├── APE10/    informe y código (Java)
+    └── APE11/    informe y código (Java, sobre la plataforma de cursos)
+```
+
+Cada carpeta contiene el informe `APEn_*.pdf` y, si la práctica tiene programa, la carpeta `codigo/`.
+
+---
+
+## 4. Requisitos y guía rápida de ejecución
+
+**Clonar el repositorio**
+
+```bash
+git clone https://github.com/mariaechm/Portafolio_SistemasDistribuidos_MariaChuico.git
+cd Portafolio_SistemasDistribuidos_MariaChuico
+```
+
+**Programas necesarios por práctica**
+
+| APE | Requisitos | Puertos | Terminales |
+|:---:|---|---|:---:|
+| 2 | Python 3 | Ninguno | 2 |
+| 3 | JDK 21, Maven 3.9 y Node.js 20 o superior | 8080 y 5173 | 2 |
+| 4 | Python 3.11 o superior | 7001 y 7002 | 3 |
+| 5 | Python 3.10 o superior y Docker Compose | 1883, 9001, 5672 y 15672 | 3 |
+| 6 | JDK 21, Maven, Python 3.10 o superior y Docker Compose | 1883, 5672, 15672 y 8080 | 4 |
+| 9 | Python 3 | Ninguno | 1 |
+| 10 | JDK 21 | Ninguno | 1 |
+| 11 | JDK 21 y Bash | 9101 a 9107 | 1 |
+
+**Indicaciones generales**
+
+- Todos los comandos de este documento parten de la **raíz del repositorio**.
+- Los servidores se detienen con `Ctrl + C`.
+- Las APE 3 y 6 usan el puerto 8080, y las APE 5 y 6 usan los mismos puertos de mensajería. Deben ejecutarse por separado.
+
+---
+
+## 5. Unidad 1: Arquitecturas y comunicación
+
+### APE 1: Arquitecturas de sistemas distribuidos
+
+**Informe:** [APE1.pdf](Unidad_1/APE1/APE1.pdf) | **Fecha:** 29 de septiembre y 2 de octubre de 2026
+
+**Objetivo.** Comparar las arquitecturas principales de los sistemas distribuidos y reconocer en qué casos conviene cada una.
+
+**Desarrollo.** El grupo elaboró una matriz comparativa y aplicó los conceptos a un caso de estudio: Spotify.
+
+| Arquitectura | Idea principal | Ejemplo |
+|---|---|---|
+| **Cliente-servidor** | Un servidor central atiende las peticiones de muchos clientes. | Tiendas en línea |
+| **Peer-to-peer (P2P)** | Los equipos comparten recursos entre sí, sin un servidor central. | BitTorrent, Bitcoin |
+| **Multicapa (N-tier)** | La aplicación se divide en presentación, lógica y datos. | Banca web |
+| **Microservicios** | La aplicación se divide en servicios independientes que se comunican por API. | Spotify, Uber |
+
+```mermaid
+flowchart LR
+    U["Cliente<br/>(app móvil, web, Smart TV)"] -->|HTTPS| G["API Gateway"]
     G --> A["Autenticación"]
     G --> C["Catálogo"]
     G --> R["Recomendaciones"]
@@ -96,181 +167,421 @@ flowchart LR
     U -->|streaming| CDN["CDN<br/>(audio cifrado)"]
 ```
 
-**Conclusión clave:** ninguna arquitectura es "la mejor". La elección depende del problema. Por ejemplo, P2P sigue funcionando aunque se caiga un nodo, y la arquitectura multicapa facilita hacer cambios sin afectar a todo el sistema.
+**Conclusión.** Ninguna arquitectura es la mejor en todos los casos. P2P sigue funcionando si cae un nodo, mientras que la arquitectura multicapa facilita los cambios sin afectar a todo el sistema.
 
 ---
 
-## 📨 APE 2: Comunicación cliente-servidor mediante archivos *(individual)*
+### APE 2: Comunicación cliente-servidor mediante archivos
 
-📄 **Documento:** [APE2/AP2_ChuicoMaria.pdf](APE2/AP2_ChuicoMaria.pdf)  ·  💻 **Código:** [APE2/](APE2/)  ·  📅 6 al 9 de octubre de 2026
+**Informe:** [APE2_ChuicoMaria.pdf](Unidad_1/APE2/APE2_ChuicoMaria.pdf) | **Código:** [codigo/](Unidad_1/APE2/codigo/) | **Fecha:** 6 al 9 de octubre de 2026
 
-**¿Qué se hizo?**
-Programé en **Python** un **servidor** y un **cliente** como dos proyectos separados. Ninguno conoce el código del otro. Se comunican solo a través de **dos archivos de texto**, que hacen de "buzón" compartido:
+**Objetivo.** Comunicar dos programas independientes usando solo archivos de texto compartidos.
 
-- El cliente escribe su mensaje en `entrada_servidor.txt` con el formato `id|mensaje`.
-- El servidor revisa ese archivo cada segundo, convierte el mensaje a **MAYÚSCULAS**, lo **invierte** y escribe la respuesta en `salida_servidor.txt`.
+**Desarrollo.** El cliente escribe `id|mensaje` en un archivo. El servidor lo revisa cada segundo, convierte el texto a mayúsculas, lo invierte y escribe la respuesta en otro archivo.
 
 ```mermaid
 sequenceDiagram
-    participant C as 👤 Cliente (cliente.py)
-    participant E as 📄 entrada_servidor.txt
-    participant S as 🖥️ Servidor (servidor.py)
-    participant O as 📄 salida_servidor.txt
+    participant C as Cliente (cliente.py)
+    participant E as entrada_servidor.txt
+    participant S as Servidor (servidor.py)
+    participant O as salida_servidor.txt
     C->>E: escribe "d0936dea|Hola mundo"
     S->>E: revisa cada 1 s y lee lo nuevo
     S->>O: escribe "d0936dea|ODNUM ALOH"
     C->>O: busca su ID y muestra la respuesta
 ```
 
-**Resultados (4 de 4 mensajes correctos):**
-
-| Mensaje enviado | Respuesta del servidor |
-|---|---|
-| Hola mundo | ODNUM ALOH |
-| Sistemas Distribuidos | SODIUBIRTSID SAMETSIS |
-| Universidad Nacional de Loja | AJOL ED LANOICAN DADISREVINU |
-| cliente servidor con archivos | SOVIHCRA NOC RODIVRES ETNEILC |
-
-**Pruebas adicionales:** el servidor arranca bien con los archivos vacíos. Si el servidor está apagado, el cliente avisa después de 10 s y su mensaje queda guardado. Al reiniciar el servidor, este no repite respuestas porque guarda los IDs ya procesados en `estado_servidor.txt`.
-
-**▶️ Cómo ejecutarlo** (en dos terminales):
+**Ejecución**
 
 ```bash
 # Terminal 1: servidor
-cd APE2/servidor
-python servidor.py
+cd Unidad_1/APE2/codigo/servidor
+python3 servidor.py
+```
 
+```bash
 # Terminal 2: cliente
-cd APE2/cliente
-python cliente.py "Hola mundo"
+cd Unidad_1/APE2/codigo/cliente
+python3 cliente.py "Hola mundo"
 ```
 
-**Aprendizaje clave:** el cliente y el servidor están **desacoplados**, es decir, solo comparten un "contrato" (las rutas y el formato `id|texto`). Este modelo es sencillo, pero tiene limitaciones frente a uno real, que usaría sockets o colas de mensajes.
+**Resultado esperado:** el cliente muestra `Respuesta recibida: 'ODNUM ALOH'`.
+
+**Conclusión.** El cliente y el servidor están desacoplados: solo comparten las rutas y el formato del mensaje. El modelo es sencillo, pero un sistema real usaría sockets o colas de mensajes.
 
 ---
 
-## 🚦 APE 3: Sincronización de procesos (exclusión mutua, semáforos y concurrencia)
+### APE 3: Sincronización de procesos
 
-📄 **Documento:** [APE3_Grupo4.pdf](APE3/APE3_Grupo4.pdf)  ·  💻 **Código:** [APE3/codigo/](APE3/codigo/) · [repositorio del grupo](https://github.com/Carlosjosu/APE-3-Sistemas-distribuidos)  ·  📅 6 al 9 de octubre de 2026
+**Informe:** [APE3_Grupo4.pdf](Unidad_1/APE3/APE3_Grupo4.pdf) | **Código:** [codigo/](Unidad_1/APE3/codigo/) | [Repositorio del grupo](https://github.com/Carlosjosu/APE-3-Sistemas-distribuidos) | **Fecha:** 6 al 9 de octubre de 2026
 
-**¿Qué se hizo?**
-Cuando varios **hilos** (tareas que se ejecutan al mismo tiempo) usan un mismo recurso, pueden "chocar" entre sí. Resolvimos 5 situaciones de la vida real con herramientas de sincronización:
+**Objetivo.** Evitar condiciones de carrera entre hilos que comparten un recurso, mediante mutex y semáforos.
 
-| # | Situación | Herramienta | Resultado verificado |
-|:-:|---|---|---|
-| 1 | 🚗 Estacionamiento con 4 espacios y 10 autos | Semáforo contador | Nunca hubo más de 4 autos dentro a la vez |
-| 2 | 🏧 Cajero: dos retiros y un depósito sobre una misma cuenta de $1000 | Mutex (candado) | El saldo final siempre es $650 |
-| 3 | 🏭 Fábrica: productores y consumidores con un almacén de 5 piezas | Semáforos + mutex | El almacén nunca se desborda ni queda inconsistente |
-| 4 | 🌉 Puente de un solo sentido a la vez | Mutex + contadores | Nunca cruzan autos en sentidos opuestos, y ninguna dirección se adueña del puente |
-| 5 | 🖨️ Imprenta: Diseño → Revisión → Impresión | Semáforos en cadena | Las etapas siempre se ejecutan en el orden correcto |
+| N.º | Situación | Mecanismo | Resultado |
+|:---:|---|---|---|
+| 1 | Estacionamiento con 4 espacios y 10 autos | Semáforo contador | Nunca hay más de 4 autos dentro |
+| 2 | Cajero con dos retiros y un depósito sobre $1000 | Mutex | El saldo final siempre es $650 |
+| 3 | Productores y consumidores con un almacén de 5 piezas | Semáforos y mutex | El almacén nunca se desborda |
+| 4 | Puente de un solo sentido a la vez | Mutex y contadores | Nunca cruzan autos en sentidos opuestos |
+| 5 | Imprenta: diseño, revisión e impresión | Semáforos en cadena | Las etapas siguen el orden correcto |
 
-```mermaid
-flowchart LR
-    D["✏️ Diseño"] -->|signal| R["🔍 Revisión"]
-    R -->|signal| I["🖨️ Impresión"]
-    I -->|signal| D
+**Ejecución**
+
+```bash
+# Terminal 1: backend (esperar "Started Practica3Application")
+cd Unidad_1/APE3/codigo/backend
+mvn spring-boot:run
 ```
 
-**Aprendizaje clave:** el **mutex** protege un recurso para que solo un hilo lo use a la vez. El **semáforo** coordina *cuántos* hilos pueden pasar o *en qué orden* lo hacen. También estudiamos el **interbloqueo (deadlock)** y sus cuatro condiciones de Coffman.
+```bash
+# Terminal 2: interfaz web
+cd Unidad_1/APE3/codigo/frontend
+npm ci
+npm run dev
+```
+
+**Resultado esperado:** la interfaz en <http://localhost:5173> permite ejecutar los ejercicios. También se pueden consultar directamente, por ejemplo en <http://localhost:8080/api/ejercicios/1/estacionamiento>.
+
+**Conclusión.** El mutex deja entrar a un solo hilo a la vez. El semáforo controla cuántos hilos pasan o en qué orden lo hacen.
 
 ---
 
-## 🛵 APE 4: Asignación de pedidos con colas IPC, sockets TCP y un agente de IA
+### APE 4: Colas IPC, sockets TCP y agente de IA
 
-📄 **Documento:** [APE4_Grupo4.pdf](APE4/APE4_Grupo4.pdf)  ·  💻 **Código:** [APE4/codigo/](APE4/codigo/) · [repositorio del grupo](https://github.com/Michu117/Mecanismos-de-Comunicacion-InterProceso-IPC-y-Red)  ·  📅 13 al 16 de octubre de 2026
+**Informe:** [APE4_Grupo4.pdf](Unidad_1/APE4/APE4_Grupo4.pdf) | **Código:** [codigo/](Unidad_1/APE4/codigo/) | [Repositorio del grupo](https://github.com/Michu117/Mecanismos-de-Comunicacion-InterProceso-IPC-y-Red) | **Fecha:** 13 al 16 de octubre de 2026
 
-**¿Qué se hizo?**
-Simulamos un sistema de **delivery**. Un programa central genera pedidos y los pasa internamente por **colas IPC** (comunicación entre procesos de una misma computadora). Luego los envía por la red con **sockets TCP** a dos *workers* (repartidores). Un **agente de IA local (Ollama)** decide a qué worker asignar cada pedido según su **carga** y su **distancia**.
+**Objetivo.** Repartir pedidos entre nodos combinando colas IPC, sockets TCP y un agente de IA.
+
+**Desarrollo.** Un proceso central genera los pedidos y los pasa por colas internas. El agente de IA elige el repartidor (*worker*) según su carga y su distancia. Si la IA no responde, el sistema aplica una regla fija y continúa.
 
 ```mermaid
 flowchart LR
-    G["📦 Generador<br/>de pedidos"] -->|cola IPC| A["🤖 Agente IA<br/>(Ollama)"]
-    A -->|socket TCP| W1["🛵 Worker 1"]
-    A -->|socket TCP| W2["🛵 Worker 2"]
-    W1 --> CSV["📊 Resultados en CSV"]
+    G["Generador<br/>de pedidos"] -->|cola IPC| A["Agente IA<br/>(Ollama)"]
+    A -->|socket TCP| W1["Worker 1"]
+    A -->|socket TCP| W2["Worker 2"]
+    W1 --> CSV["Resultados en CSV"]
     W2 --> CSV
 ```
 
-**Resultados:** la comunicación IPC y TCP funcionó correctamente, y las decisiones y los tiempos se guardaron en archivos CSV. Cuando el servidor de IA no respondió, el sistema usó un **método alternativo** y siguió asignando pedidos. Esto demuestra que el sistema **tolera fallos**.
+**Ejecución sin IA** (no requiere el servidor del laboratorio)
 
-**Aprendizaje clave:** la IA aporta valor cuando hay muchos pedidos y condiciones variadas. En casos simples, unas reglas fijas son suficientes y más rápidas.
-
----
-
-## 📡 APE 5: Mensajería distribuida con MQTT y RabbitMQ (Parte 1: capa IoT)
-
-📄 **Documento:** [APE5_Grupo4.pdf](APE5/APE5_Grupo4.pdf)  ·  💻 **Código:** [APE5/codigo/](APE5/codigo/)  ·  📅 20 al 23 de octubre de 2026
-
-**¿Qué se hizo?**
-Construimos la parte "IoT" de un sistema de **monitoreo de una flota de camiones**:
-
-1. Levantamos un **broker MQTT (Mosquitto)** en **Docker**. El broker funciona como una "oficina de correos" que recibe y reparte mensajes.
-2. Creamos un **simulador de sensores** en Python que envía el GPS, la temperatura y el combustible de 3 vehículos.
-3. Hicimos un **suscriptor** que guarda los datos en **SQLite** y genera **alertas** si la temperatura pasa de 4 °C o el combustible baja del 20 %.
-4. Programamos un **servicio puente** que reenvía el GPS y las alertas a **colas de RabbitMQ**.
-
-```mermaid
-flowchart LR
-    S["🚚 Sensores simulados<br/>VH-001, VH-002, VH-003"] -->|MQTT<br/>flota/vehiculo/sensor| M["📮 Mosquitto<br/>(Docker)"]
-    M --> SUB["💾 Suscriptor<br/>SQLite + alertas"]
-    M --> B["🔁 Puente<br/>MQTT → AMQP"]
-    B --> RMQ["🐇 RabbitMQ<br/>colas durables"]
+```bash
+# Terminal 1: worker 1
+cd Unidad_1/APE4/codigo
+python3 worker/worker.py --id W1 --port 7001 --x 1 --y 1
 ```
 
-**Aprendizaje clave:** **MQTT** es ligero e ideal para sensores. **RabbitMQ (AMQP)** es confiable para el procesamiento interno, porque guarda los mensajes hasta que alguien los consume.
+```bash
+# Terminal 2: worker 2
+cd Unidad_1/APE4/codigo
+python3 worker/worker.py --id W2 --port 7002 --x 8 --y 7
+```
+
+```bash
+# Terminal 3: proceso central
+cd Unidad_1/APE4/codigo
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+export WORKERS="W1=127.0.0.1:7001:1:1,W2=127.0.0.1:7002:8:7"
+python3 -m central.main --modo round_robin --pedidos 4 --generadores 1 --intervalo 0.2
+```
+
+**Resultado esperado:** cada pedido termina con un mensaje como `[GATEWAY] P-0001 -> W1 completado`, y los tiempos quedan en `resultados/resultados_round_robin.csv`. El modo con IA se explica en el [README de la práctica](Unidad_1/APE4/codigo/README.md).
+
+**Conclusión.** La IA aporta valor cuando hay muchos pedidos y condiciones variadas. En casos simples, las reglas fijas son suficientes y más rápidas.
 
 ---
 
-## 🧩 APE 6: Microservicios con RabbitMQ y Spring Boot (Parte 2)
+### APE 5: Mensajería con MQTT y RabbitMQ
 
-📄 **Documento:** [APE6_Grupo4.pdf](APE6/APE6_Grupo4.pdf)  ·  💻 **Código:** [APE6/codigo/](APE6/codigo/) · [repositorio del grupo](https://github.com/Michu117/APE-6-Sistemas-Distribuidos)  ·  📅 27 al 30 de octubre de 2026
+**Informe:** [APE5_Grupo4.pdf](Unidad_1/APE5/APE5_Grupo4.pdf) | **Código:** [codigo/](Unidad_1/APE5/codigo/) | **Fecha:** 20 al 23 de octubre de 2026
 
-**¿Qué se hizo?**
-Continuamos la APE 5 y agregamos **microservicios en Java (Spring Boot)** que consumen las colas de RabbitMQ:
+**Objetivo.** Construir la capa IoT de un sistema que monitorea una flota de camiones refrigerados.
 
-- Configuramos un *exchange* `exchange.fleet` de tipo **direct** con tres rutas: `gps.routing`, `temp.alert` y `fuel.routing`.
-- Los consumidores en Spring Boot procesan el GPS y generan **alertas** de temperatura y combustible.
-- Una **API REST** permite consultar el estado de la flota (probada con Postman).
+**Desarrollo.** Un simulador publica por MQTT el GPS, la temperatura y el combustible de tres vehículos. Un suscriptor guarda los datos en SQLite y genera alertas si la temperatura supera 4 °C o el combustible baja del 20 %. Un puente reenvía el GPS y las alertas a RabbitMQ.
 
 ```mermaid
 flowchart LR
-    B["🔁 Puente Python"] --> X{"exchange.fleet<br/>(direct)"}
+    S["Sensores simulados<br/>VH-001, VH-002, VH-003"] -->|MQTT<br/>flota/vehiculo/sensor| M["Mosquitto<br/>(Docker)"]
+    M --> SUB["Suscriptor<br/>SQLite + alertas"]
+    M --> B["Puente<br/>MQTT → AMQP"]
+    B --> RMQ["RabbitMQ<br/>colas durables"]
+```
+
+**Ejecución**
+
+```bash
+# Terminal 1: brokers y suscriptor
+cd Unidad_1/APE5/codigo/practica5
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+docker compose up -d
+python suscriptor.py
+```
+
+```bash
+# Terminal 2: puente MQTT a RabbitMQ
+cd Unidad_1/APE5/codigo/practica5 && source .venv/bin/activate
+python mqtt_rabbitmq_bridge.py
+```
+
+```bash
+# Terminal 3: simulador de sensores
+cd Unidad_1/APE5/codigo/practica5 && source .venv/bin/activate
+python simulador_sensores.py
+```
+
+**Resultado esperado:** el suscriptor muestra alertas como `ALERTA: VH-002 temperatura 5.8 °C (máximo 4.0 °C)`, y las colas aparecen en <http://localhost:15672> (usuario `guest`, clave `guest`). Al terminar: `docker compose down`.
+
+**Conclusión.** MQTT es ligero y adecuado para sensores. RabbitMQ conviene para el procesamiento interno, porque guarda los mensajes hasta que alguien los consume.
+
+---
+
+### APE 6: Microservicios con RabbitMQ y Spring Boot
+
+**Informe:** [APE6_Grupo4.pdf](Unidad_1/APE6/APE6_Grupo4.pdf) | **Código:** [codigo/](Unidad_1/APE6/codigo/) | [Repositorio del grupo](https://github.com/Michu117/APE-6-Sistemas-Distribuidos) | **Fecha:** 27 al 30 de octubre de 2026
+
+**Objetivo.** Procesar los mensajes de la APE 5 con microservicios desarrollados en Spring Boot.
+
+**Desarrollo.** El puente publica en `exchange.fleet`, que dirige cada mensaje a su cola. Los consumidores registran el GPS y reenvían las alertas a una cola de notificaciones. Una API REST expone consultas de la flota.
+
+```mermaid
+flowchart LR
+    B["Puente Python"] --> X{"exchange.fleet<br/>(direct)"}
     X -->|gps.routing| Q1["Cola GPS"]
     X -->|temp.alert| Q2["Cola Temperatura"]
     X -->|fuel.routing| Q3["Cola Combustible"]
-    Q1 --> SB["☕ Microservicios<br/>Spring Boot"]
+    Q1 --> SB["Microservicios<br/>Spring Boot"]
     Q2 --> SB
     Q3 --> SB
-    SB --> API["🌐 API REST<br/>estado de la flota"]
+    SB --> API["API REST<br/>estado de la flota"]
 ```
 
-🎥 **Videos de explicación:** [María Chuico](https://youtu.be/AjIIbLktyEg) · [Carlos Granda](https://youtu.be/Sa2Ght43llI) · [Fabricio Ruiz](https://youtu.be/a_-AQZLY45g) · [Juan Veintimilla](https://youtu.be/M5HxXiuAGWU)
+**Ejecución**
 
-**Aprendizaje clave:** al separar el sistema en servicios que se comunican por mensajes, cada parte puede crecer, fallar o cambiar sin afectar a las demás.
+```bash
+# Terminal 1: brokers y microservicios (esperar "Started FleetMonitorApplication")
+cd Unidad_1/APE6/codigo/practica5
+docker compose up -d mosquitto
+cd ../practica6
+docker compose -f docker-compose-rabbitmq.yml up -d
+cd fleet-monitor
+mvn spring-boot:run
+```
+
+```bash
+# Terminal 2: puente
+cd Unidad_1/APE6/codigo
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r practica5/requirements.txt
+python practica6/mqtt_rabbitmq_bridge.py
+```
+
+```bash
+# Terminal 3: simulador
+cd Unidad_1/APE6/codigo && source .venv/bin/activate
+python practica5/simulador_sensores.py
+```
+
+```bash
+# Terminal 4: consulta de la API
+curl http://localhost:8080/api/fleet/status
+```
+
+**Resultado esperado:** la consola de Spring Boot muestra `GPS recibido`, `ALERTA TEMPERATURA` y `ALERTA COMBUSTIBLE`. La API responde en formato JSON con datos de ejemplo. El panel de RabbitMQ usa el usuario `admin` y la clave `admin123`.
+
+**Videos de explicación:** [María Chuico](https://youtu.be/AjIIbLktyEg) | [Carlos Granda](https://youtu.be/Sa2Ght43llI) | [Fabricio Ruiz](https://youtu.be/a_-AQZLY45g) | [Juan Veintimilla](https://youtu.be/M5HxXiuAGWU)
+
+**Conclusión.** Al separar el sistema en servicios que se comunican por mensajes, cada parte puede crecer o cambiar sin afectar directamente a las demás.
 
 ---
 
-## 🛠️ Tecnologías utilizadas
+## 6. Unidad 2: Sincronización, coordinación y tolerancia a fallos
+
+### APE 7: Análisis comparativo de algoritmos de sincronización
+
+**Informe:** [APE7_Grupo4.pdf](Unidad_2/APE7/APE7_Grupo4.pdf) | **Referencias:** [referencias/](Unidad_2/APE7/referencias/) | **Fecha:** 10 al 13 de noviembre de 2026
+
+**Objetivo.** Comparar los principales mecanismos de sincronización y reconocer en qué entorno conviene cada uno.
+
+**Desarrollo.** Es una práctica teórica. Define concurrencia, sección crítica, exclusión mutua, espera activa y deadlock, y compara ocho mecanismos con seis criterios.
+
+| Tipo | Mecanismos | ¿Cómo espera un proceso? |
+|---|---|---|
+| **Clásicos por software** | Peterson y Dekker | Pregunta de forma continua y consume CPU |
+| **Con bloqueo** | Mutex, semáforos y monitores | Se duerme y libera la CPU |
+| **Con espera activa** | Spinlocks | Consume CPU, pero responde rápido si la espera es corta |
+| **Distribuidos** | Lamport y Ricart-Agrawala | Espera los mensajes de los demás nodos |
+
+**Conclusión.** En una computadora con varios núcleos conviene el mutex. En un sistema distribuido conviene Ricart-Agrawala, que usa 2(N − 1) mensajes por entrada frente a los 3(N − 1) de Lamport.
+
+---
+
+### APE 8: Sincronización de relojes
+
+**Estado:** en desarrollo. El informe y el código se incorporarán al finalizar la práctica.
+
+---
+
+### APE 9: Exclusión mutua distribuida
+
+**Informe:** [APE9_ChuicoMaria.pdf](Unidad_2/APE9/APE9_ChuicoMaria.pdf) | **Código:** [codigo/](Unidad_2/APE9/codigo/) | **Fecha:** 24 al 27 de noviembre de 2026
+
+**Objetivo.** Ejecutar y comparar tres algoritmos que permiten que un solo nodo a la vez use la sección crítica.
+
+| Algoritmo | ¿Quién autoriza? | Mensajes para entrar | Punto débil |
+|---|---|:---:|---|
+| **Servidor centralizado** | Un coordinador | 2 (3 con el aviso de salida) | Si cae el servidor, nadie entra |
+| **Ricart-Agrawala** | Todos los demás nodos | 2(N − 1) | Si un nodo no responde, los demás se bloquean |
+| **Anillo de token** | El nodo que tiene el token | De 0 a N − 1 pasos | Si se pierde el token, todo se detiene |
+
+```mermaid
+flowchart LR
+    N0["Nodo 0"] -->|token| N1["Nodo 1"]
+    N1 -->|token| N2["Nodo 2"]
+    N2 -->|token| N0
+```
+
+**Ejecución**
+
+```bash
+cd Unidad_2/APE9/codigo
+python3 algoritmos_exclusion.py        # menú con los tres algoritmos
+python3 experimento_inanicion.py A     # el nodo 0 entrega el token
+python3 experimento_inanicion.py B     # el nodo 0 retiene el token
+```
+
+**Resultado esperado:** en el menú, los nodos entran a la sección crítica de uno en uno. En el modo B del experimento, el nodo 0 entra 12 veces y los nodos 1 y 2 ninguna, lo que demuestra la **inanición**.
+
+**Conclusión.** El anillo de token es justo solo si todos los nodos respetan su turno.
+
+---
+
+### APE 10: Elección de coordinador con el algoritmo Bully
+
+**Informe:** [APE10_ChuicoMaria.pdf](Unidad_2/APE10/APE10_ChuicoMaria.pdf) | **Código:** [codigo/](Unidad_2/APE10/codigo/) | **Fecha:** 1 al 4 de diciembre de 2026
+
+**Objetivo.** Simular la elección de un nuevo coordinador cuando falla el actual y medir su costo en mensajes.
+
+**Desarrollo.** Se simulan cinco procesos (P1 a P5) con P5 como coordinador. Cuando P5 falla, P2 lo detecta e inicia la elección. Gana el proceso activo con el identificador más alto.
+
+```mermaid
+sequenceDiagram
+    participant P2
+    participant P3
+    participant P4
+    participant P5 as P5 (caído)
+    P2->>P3: ELECTION
+    P2->>P4: ELECTION
+    P2-xP5: ELECTION
+    P3-->>P2: OK
+    P4-->>P2: OK
+    P3->>P4: ELECTION
+    P3-xP5: ELECTION
+    P4-xP5: ELECTION
+    P4-->>P3: OK
+    Note over P4: Nadie con ID mayor responde
+    P4->>P2: COORDINATOR
+    P4->>P3: COORDINATOR
+```
+
+*P4 también avisa a P1, que se omite en el diagrama.*
+
+**Ejecución**
+
+```bash
+cd Unidad_2/APE10/codigo
+javac *.java
+java Bully        # falla de P5 y elección
+java Analisis     # comparación con 5, 10, 20 y 50 procesos
+```
+
+**Resultado esperado:** `Nuevo coordinador: P4`, con 12 mensajes y 120 ms de tiempo simulado.
+
+| Procesos | Mensajes en el peor caso | Mensajes en el mejor caso |
+|:---:|:---:|:---:|
+| 5 | 19 | 4 |
+| 10 | 89 | 9 |
+| 20 | 379 | 19 |
+| 50 | 2449 | 49 |
+
+**Conclusión.** Bully es simple y elige un solo líder, pero en el peor caso los mensajes crecen de forma cuadrática, O(n²).
+
+---
+
+### APE 11: Tolerancia a fallas bizantinas
+
+**Informe:** [APE11_ChuicoMaria.pdf](Unidad_2/APE11/APE11_ChuicoMaria.pdf) | **Código:** [consenso-bft/](Unidad_2/APE11/codigo/consenso-bft/) | **Fecha:** 8 al 11 de diciembre de 2026
+
+**Objetivo.** Comprobar hasta cuántos nodos bizantinos soporta un sistema antes de perder el consenso.
+
+**Desarrollo.** Un nodo **bizantino** sigue respondiendo, pero envía información falsa. Sobre la plataforma de cursos del proyecto final se agregó un módulo en Java: cada nodo acompaña a un microservicio y vota si se aprueba una inscripción. El coordinador se elige con Bully.
+
+```mermaid
+flowchart TD
+    C["P7: coordinador"] -->|anuncia la votación| H["Nodos honestos<br/>mismo voto a todos"]
+    C -->|anuncia la votación| B["Nodos bizantinos<br/>SÍ a unos y NO a otros"]
+    H --> D{"¿Algún valor alcanza<br/>2f + 1 votos?"}
+    B --> D
+    D -->|sí| R["Aprobada o rechazada"]
+    D -->|no| S["Sin consenso"]
+```
+
+**Ejecución**
+
+```bash
+cd Unidad_2/APE11/codigo/consenso-bft
+./ejecutar-local.sh 4          # inicia 4 nodos (esperar unos 10 segundos)
+java -cp "bin:lib/*" Experimento http://localhost:9107 parte2    # consenso sin fallas
+java -cp "bin:lib/*" Experimento http://localhost:9107 parte3    # dos nodos bizantinos
+./ejecutar-local.sh detener
+```
+
+**Resultado esperado:** en `parte2`, la decisión se aprueba en las 2 rondas. En `parte3`, el sistema señala a P2 y P3 por enviar votos contradictorios. El estado de los nodos se observa en <http://localhost:9107/panel>.
+
+| Nodos (N) | Bizantinos (f) | ¿Cumple N ≥ 3f + 1? | Consenso correcto en 20 rondas |
+|:---:|:---:|:---:|:---:|
+| 4 | 0 y 1 | Sí | 100 % |
+| 4 | 2 | No | 45 % |
+| 7 | 0, 1 y 2 | Sí | 100 % |
+| 7 | 3 | No | 35 % |
+
+Las pruebas usan validación simulada, por lo que no es necesario levantar la plataforma completa.
+
+**Conclusión.** Mientras se cumplió N ≥ 3f + 1, el consenso fue correcto en todas las rondas. Al superar ese límite, la confiabilidad cayó de forma brusca.
+
+---
+
+## 7. Tecnologías utilizadas
 
 | Categoría | Herramientas |
 |---|---|
-| Lenguajes | Python, Java (JDK 17) |
-| Frameworks y librerías | Spring Boot, Spring AMQP, paho-mqtt, pika |
-| Mensajería | MQTT (Mosquitto), AMQP (RabbitMQ), sockets TCP, colas IPC |
-| Infraestructura | Docker, Docker Compose |
-| Datos | SQLite, archivos CSV y TXT |
-| Inteligencia artificial | Ollama (modelo local) |
-| Otras | Visual Studio Code, Postman, draw.io, Git y GitHub |
+| Lenguajes | Python, Java (JDK 21) y JavaScript |
+| Frameworks y librerías | Spring Boot, Spring AMQP, React, paho-mqtt, pika y JFreeChart |
+| Comunicación | Sockets TCP, colas IPC, HTTP, MQTT (Mosquitto) y AMQP (RabbitMQ) |
+| Infraestructura | Docker y Docker Compose |
+| Datos | SQLite, CSV y TXT |
+| Inteligencia artificial | Modelo de lenguaje local (APE 4) |
+| Apoyo | Visual Studio Code, Postman, draw.io, Git y GitHub |
 
 ---
 
-## 📖 Mini glosario
+## 8. Glosario
 
-- **Cliente / servidor:** quien pide un servicio / quien lo atiende.
-- **Nodo:** cada computadora o programa que forma parte del sistema.
-- **Hilo:** una tarea que se ejecuta al mismo tiempo que otras dentro de un programa.
-- **Mutex / semáforo:** "candados" y "contadores de permisos" que ordenan el acceso a un recurso compartido.
-- **Socket:** el "enchufe" que permite que dos programas se comuniquen por la red.
-- **Broker:** el intermediario que recibe los mensajes y los entrega a quien corresponde.
-- **Microservicio:** un programa pequeño que hace una sola tarea y se comunica con los demás.
-- **API REST:** una forma estándar de pedir datos a un servicio a través de direcciones web.
+| Término | Definición |
+|---|---|
+| **Nodo** | Computadora o proceso que forma parte del sistema. |
+| **Broker** | Intermediario que recibe los mensajes y los entrega a su destino. |
+| **Microservicio** | Programa pequeño e independiente que cumple una sola función. |
+| **Mutex** | Candado que permite el paso de un solo hilo a la vez. |
+| **Semáforo** | Contador de permisos que limita cuántos hilos pasan. |
+| **Sección crítica** | Parte del código que usa un recurso compartido. |
+| **Deadlock** | Bloqueo en el que varios procesos se esperan entre sí y ninguno avanza. |
+| **Inanición** | Situación en la que un proceso espera su turno y nunca lo recibe. |
+| **Coordinador** | Nodo que organiza a los demás. Si falla, se elige otro. |
+| **Nodo bizantino** | Nodo que sigue activo, pero envía información falsa o contradictoria. |
+| **Quórum** | Cantidad mínima de votos necesaria para tomar una decisión. |
+
+---
+
+**Autora:** María Elizabeth Chuico Medina, Universidad Nacional de Loja, 2026.
