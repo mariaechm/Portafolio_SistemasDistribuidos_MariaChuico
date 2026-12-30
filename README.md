@@ -52,7 +52,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     G["APE 7<br/>Algoritmos de<br/>sincronización"]
-    G --> H["APE 8<br/>Relojes<br/>(en desarrollo)"]
+    G --> H["APE 8<br/>Sincronización<br/>de relojes"]
     H --> I["APE 9<br/>Exclusión mutua<br/>distribuida"]
     I --> J["APE 10<br/>Elección de<br/>coordinador"]
     J --> K["APE 11<br/>Fallas<br/>bizantinas"]
@@ -78,7 +78,7 @@ flowchart LR
 | APE | Tema | Modalidad | Informe | Código | Detalle |
 |:---:|---|:---:|:---:|:---:|:---:|
 | 7 | Análisis comparativo de algoritmos de sincronización | Grupo 4 | [PDF](Unidad_2/APE7/APE7_Grupo4.pdf) | No aplica | [Ver](#ape-7-análisis-comparativo-de-algoritmos-de-sincronización) |
-| 8 | Sincronización de relojes | — | En desarrollo | En desarrollo | [Ver](#ape-8-sincronización-de-relojes) |
+| 8 | Sincronización de relojes | Individual | [PDF](Unidad_2/APE8/APE8_ChuicoMaria.pdf) | [Código](Unidad_2/APE8/codigo/) | [Ver](#ape-8-sincronización-de-relojes) |
 | 9 | Exclusión mutua distribuida | Individual | [PDF](Unidad_2/APE9/APE9_ChuicoMaria.pdf) | [Código](Unidad_2/APE9/codigo/) | [Ver](#ape-9-exclusión-mutua-distribuida) |
 | 10 | Elección de coordinador con el algoritmo Bully | Individual | [PDF](Unidad_2/APE10/APE10_ChuicoMaria.pdf) | [Código](Unidad_2/APE10/codigo/) | [Ver](#ape-10-elección-de-coordinador-con-el-algoritmo-bully) |
 | 11 | Tolerancia a fallas bizantinas | Individual, sobre el proyecto final grupal | [PDF](Unidad_2/APE11/APE11_ChuicoMaria.pdf) | [Código](Unidad_2/APE11/codigo/consenso-bft/) | [Ver](#ape-11-tolerancia-a-fallas-bizantinas) |
@@ -101,6 +101,7 @@ Portafolio_SistemasDistribuidos_MariaChuico/
 │   └── APE6/     informe y código (Spring Boot, Python y Docker)
 └── Unidad_2/
     ├── APE7/     informe y referencias
+    ├── APE8/     informe, código (Python) y capturas de red
     ├── APE9/     informe y código (Python)
     ├── APE10/    informe y código (Java)
     └── APE11/    informe y código (Java, sobre la plataforma de cursos)
@@ -128,6 +129,7 @@ cd Portafolio_SistemasDistribuidos_MariaChuico
 | 4 | Python 3.11 o superior | 7001 y 7002 | 3 |
 | 5 | Python 3.10 o superior y Docker Compose | 1883, 9001, 5672 y 15672 | 3 |
 | 6 | JDK 21, Maven, Python 3.10 o superior y Docker Compose | 1883, 5672, 15672 y 8080 | 4 |
+| 8 | Python 3.8 o superior | 8501 a 8503, 9501, 9601 a 9603, 9701 a 9703 y 9801 a 9803 | 3 |
 | 9 | Python 3 | Ninguno | 1 |
 | 10 | JDK 21 | Ninguno | 1 |
 | 11 | JDK 21 y Bash | 9101 a 9107 | 1 |
@@ -419,7 +421,60 @@ curl http://localhost:8080/api/fleet/status
 
 ### APE 8: Sincronización de relojes
 
-**Estado:** en desarrollo. El informe y el código se incorporarán al finalizar la práctica.
+**Informe:** [APE8_ChuicoMaria.pdf](Unidad_2/APE8/APE8_ChuicoMaria.pdf) | **Código:** [codigo/](Unidad_2/APE8/codigo/) | **Capturas de red:** [capturas/](Unidad_2/APE8/capturas/) | **Fecha:** 17 al 20 de noviembre de 2026
+
+**Objetivo.** Implementar cuatro algoritmos de sincronización y analizar en Wireshark cómo influye la latencia de la red.
+
+**Desarrollo.** Tres nodos ejecutan el mismo programa: una computadora física y dos máquinas virtuales. Un panel web permite desajustar los relojes, ejecutar cada algoritmo y ver sus resultados.
+
+| Algoritmo | Tipo | ¿Qué hace? |
+|---|---|---|
+| **Cristian** | Físico | Cada cliente toma la hora de un servidor y le suma la mitad del RTT |
+| **Berkeley** | Físico | Un coordinador calcula el promedio y todos se ajustan a él |
+| **Lamport** | Lógico | Un contador ordena los eventos según su causalidad |
+| **Vectores de tiempo** | Lógico | Un contador por equipo permite detectar eventos concurrentes |
+
+```mermaid
+flowchart TD
+    P1["PC1: servidor de tiempo<br/>y coordinador"]
+    P2["PC2: cliente y esclavo"]
+    P3["PC3: cliente y esclavo"]
+    P2 <-->|Cristian y Berkeley| P1
+    P3 <-->|Cristian y Berkeley| P1
+    P2 <-->|Lamport y vectores| P3
+```
+
+*Lamport y los vectores también envían mensajes entre la PC1 y las otras dos.*
+
+**Ejecución en una sola computadora**
+
+```bash
+# Terminal 1
+cd Unidad_2/APE8/codigo
+python3 nodo.py --id 1 --local
+```
+
+```bash
+# Terminal 2
+cd Unidad_2/APE8/codigo
+python3 nodo.py --id 2 --local
+```
+
+```bash
+# Terminal 3
+cd Unidad_2/APE8/codigo
+python3 nodo.py --id 3 --local
+```
+
+**Resultado esperado:** el panel en <http://localhost:8501> muestra los tres relojes y permite ejecutar los cuatro algoritmos. La ejecución con máquinas virtuales se explica en el [README de la práctica](Unidad_2/APE8/codigo/README.md).
+
+| Resultado con máquinas virtuales | Valor |
+|---|---|
+| Diferencia máxima después de Berkeley | 0,281 ms |
+| Mensajes de Lamport que cumplen la causalidad | 9 de 9 |
+| RTT promedio de la PC3 por UDP: red normal y con retraso | 0,442 ms y 52,353 ms |
+
+**Conclusión.** Cristian y Berkeley ajustan la hora, pero su precisión depende de la red. Lamport y los vectores ordenan los eventos, y solo los vectores permiten detectar la concurrencia.
 
 ---
 
@@ -580,6 +635,8 @@ Las pruebas usan validación simulada, por lo que no es necesario levantar la pl
 | **Inanición** | Situación en la que un proceso espera su turno y nunca lo recibe. |
 | **Coordinador** | Nodo que organiza a los demás. Si falla, se elige otro. |
 | **Nodo bizantino** | Nodo que sigue activo, pero envía información falsa o contradictoria. |
+| **RTT** | Tiempo que tarda un mensaje en ir y volver. |
+| **Eventos concurrentes** | Eventos en los que ninguno pudo causar al otro. |
 | **Quórum** | Cantidad mínima de votos necesaria para tomar una decisión. |
 
 ---
