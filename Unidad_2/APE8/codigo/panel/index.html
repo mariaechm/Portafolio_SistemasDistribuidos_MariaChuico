@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APE 8: Sincronización de relojes</title>
+<style>
+:root{--fondo:#f4f6f8;--caja:#fff;--tinta:#17212b;--suave:#5a6876;--linea:#d7dee5;--p1:#1f5fbf;--p2:#b8500f;--p3:#0b7a5b;--mal:#b3261e;--activo:#17212b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 system-ui,"Ubuntu","Segoe UI",sans-serif}
+main{max-width:1160px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0;line-height:1.2}h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:20px 0 8px}
+p{margin:0 0 12px;max-width:75ch}.suave{color:var(--suave)}
+.red{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 12px}
+.pc{background:var(--caja);border:1px solid var(--linea);border-top:4px solid var(--c);border-radius:6px;padding:12px 16px}
+.pc b{color:var(--c)}.pc .reloj{font:600 28px/1.3 ui-monospace,"Ubuntu Mono",monospace;font-variant-numeric:tabular-nums}
+.pc small{display:block;color:var(--suave)}.pc.caida{opacity:.6}.pc.caida .reloj{color:var(--mal);font-size:18px;line-height:36px}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--activo)}
+nav button{border:0;background:none;padding:10px 16px;border-radius:6px 6px 0 0;font-weight:600;color:var(--suave)}
+nav button[aria-selected=true]{background:var(--activo);color:#fff}
+section{background:var(--caja);border:1px solid var(--linea);border-top:0;border-radius:0 0 6px 6px;padding:20px}
+section[hidden]{display:none}
+button,input,select{font:inherit}button{cursor:pointer}
+.b{border:1px solid var(--activo);background:var(--caja);color:var(--tinta);border-radius:6px;padding:7px 14px;font-weight:600}
+.b.f{background:var(--activo);color:#fff}.b:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7fb0f5;outline-offset:1px}
+input,select{border:1px solid #9aa7b3;border-radius:6px;padding:6px 8px;background:#fff;color:inherit}
+input[type=number]{width:96px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}.fila label{display:grid;font-size:14px;color:var(--suave)}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--linea);white-space:nowrap}
+th{font-size:14px;color:var(--suave)}th:first-child,td:first-child{text-align:left}
+#arquitectura td,#arquitectura th{text-align:left}
+.vacio{padding:22px;border:1px dashed #9aa7b3;border-radius:6px;color:var(--suave)}
+.formula{font-family:ui-monospace,"Ubuntu Mono",monospace;background:var(--fondo);padding:8px 12px;border-radius:6px;display:inline-block;margin:0 0 12px}
+#aviso{min-height:28px;margin:0 0 10px;font-weight:600}#aviso.mal{color:var(--mal)}
+svg{display:block;max-width:none}svg text{font:14px system-ui,sans-serif;fill:var(--tinta)}
+pre{background:#17212b;color:#e6edf3;padding:14px;border-radius:6px;max-height:300px;overflow:auto;font:14px/1.5 ui-monospace,"Ubuntu Mono",monospace;margin:0}
+@media(max-width:760px){.red{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>Sincronización de relojes en sistemas distribuidos</h1>
+<p class="suave">APE 8 · María Chuico · Universidad Nacional de Loja</p>
+<div class="red" id="red"></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<nav role="tablist" id="menu"></nav>
+
+<section id="arquitectura">
+  <h2>Arquitectura</h2>
+  <p>Tres nodos en la misma red. Cada uno ejecuta el mismo programa, <b>nodo.py</b>, con los cuatro algoritmos y este panel.</p>
+  <div class="t"><svg id="mapa" width="1080" height="330" viewBox="0 0 1080 330" role="img" aria-label="La PC1 se conecta con la PC2 y la PC3, y estas también entre sí"></svg></div>
+  <h3>Puertos y mensajes</h3>
+  <div class="t"><table><thead><tr><th>Algoritmo</th><th>Puerto</th><th>Archivo</th><th>Datos que viajan</th></tr></thead><tbody>
+  <tr><td>Cristian</td><td>9501 (UDP y TCP)</td><td>cristian.py</td><td>La hora del servidor (t2)</td></tr>
+  <tr><td>Berkeley</td><td>9601 a 9603 (UDP)</td><td>berkeley.py</td><td>La hora de cada PC y su ajuste</td></tr>
+  <tr><td>Lamport</td><td>9701 a 9703 (UDP)</td><td>lamport.py y chat.py</td><td>Un contador</td></tr>
+  <tr><td>Vectores</td><td>9801 a 9803 (UDP)</td><td>vectores.py y chat.py</td><td>Un contador por cada PC</td></tr>
+  <tr><td>Panel</td><td>8501 a 8503 (HTTP)</td><td>nodo.py</td><td>Órdenes y estado de los nodos</td></tr></tbody></table></div>
+</section>
+
+<section id="cristian" hidden>
+  <h2>Algoritmo de Cristian</h2>
+  <p>La PC2 y la PC3 piden la hora a la PC1 al mismo tiempo. Cada una suma la mitad del viaje de ida y vuelta.</p>
+  <div class="formula">Delay = RTT / 2 &nbsp;&nbsp; Nuevo_Tiempo = t2 + Delay</div>
+  <div class="fila" data-desfase="0,-300,-180"></div>
+  <div class="fila"><label>Protocolo<select id="proto"><option value="udp">UDP</option><option value="tcp">TCP</option></select></label>
+  <label>Solicitudes<input id="veces" type="number" min="1" max="200" value="10"></label>
+  <button class="b f" id="irCristian">2. Sincronizar PC2 y PC3</button></div>
+  <div id="rCristian"></div>
+</section>
+
+<section id="berkeley" hidden>
+  <h2>Algoritmo de Berkeley</h2>
+  <p>Ningún reloj tiene la hora correcta. La PC1 pide la hora a todos, calcula el promedio y ordena a cada uno cuánto ajustar.</p>
+  <div class="formula">ajuste = promedio − diferencia de cada reloj</div>
+  <div class="fila" data-desfase="0,300,-120"></div>
+  <div class="fila"><button class="b f" id="irBerkeley">2. Ejecutar desde la PC1</button></div>
+  <div id="rBerkeley"></div>
+</section>
+
+<section id="lamport" hidden>
+  <h2>Relojes lógicos de Lamport</h2>
+  <p>Cada nodo lleva un contador. Si un evento causa otro, su contador es menor.</p>
+  <div class="formula">Enviar: L = L + 1 &nbsp;&nbsp; Recibir: L = máx(L, L del mensaje) + 1</div>
+  <div class="chat" data-reloj="lamport"></div>
+</section>
+
+<section id="vectores" hidden>
+  <h2>Vectores de tiempo</h2>
+  <p>Cada nodo lleva un contador por cada PC. Si ningún vector es mayor que el otro, los eventos son concurrentes.</p>
+  <div class="formula">Enviar: W[yo] + 1 &nbsp;&nbsp; Recibir: máximo de cada posición y luego W[yo] + 1</div>
+  <div class="chat" data-reloj="vectores"></div>
+</section>
+
+<section id="registro" hidden>
+  <h2>Registro de los nodos</h2>
+  <p>Son las mismas líneas que aparecen en la terminal de cada máquina.</p>
+  <div class="fila"><button class="b f" id="guardar">Guardar resultados</button></div>
+  <div id="logs"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const COL={1:'var(--p1)',2:'var(--p2)',3:'var(--p3)'},IDS=[1,2,3];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const signo=(x,d)=>(x>=0?'+':'−')+Math.abs(x).toFixed(d);
+const hora=(t,ms=true)=>{const d=new Date(t*1000),z=(n,l=2)=>String(n).padStart(l,'0');return z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())+(ms?'.'+z(d.getMilliseconds(),3):'')};
+let datos=null,cuando=0,ocupado=false;
+
+const TABS=[['arquitectura','Arquitectura'],['cristian','Cristian'],['berkeley','Berkeley'],['lamport','Lamport'],['vectores','Vectores'],['registro','Registro']];
+$('#menu').innerHTML=TABS.map(([i,n])=>`<button role="tab" data-t="${i}">${n}</button>`).join('');
+function abrir(t){TABS.forEach(([i])=>$('#'+i).hidden=i!==t);$$('#menu button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));avisar('');history.replaceState(null,'','#'+t)}
+$('#menu').onclick=e=>e.target.dataset.t&&abrir(e.target.dataset.t);
+
+function avisar(t,mal){$('#aviso').textContent=t;$('#aviso').className=mal?'mal':''}
+async function pedir(ruta,cuerpo){
+  const r=await fetch(ruta,cuerpo&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});return r.json()}
+async function hacer(ordenes,durante,al){
+  if(ocupado)return;ocupado=true;$$('.b').forEach(b=>b.disabled=true);avisar(durante);
+  try{const r=await pedir('/ordenar',{ordenes});await new Promise(s=>setTimeout(s,250));await actualizar();avisar(r.error||al,!!r.error)}
+  catch{avisar('El nodo de este panel no responde. Revisa su terminal.',true)}
+  ocupado=false;$$('.b').forEach(b=>b.disabled=false)}
+
+$$('[data-desfase]').forEach(f=>{const v=f.dataset.desfase.split(',');
+  f.innerHTML=IDS.map(i=>`<label>Desfase PC${i} (segundos)<input type="number" step="any" value="${v[i-1]}"></label>`).join('')+'<button class="b">1. Desajustar los relojes</button>';
+  f.querySelector('button').onclick=()=>hacer([...f.querySelectorAll('input')].map((x,k)=>({nodo:k+1,accion:'desfase',segundos:+x.value||0})),'Cambiando los relojes…','Relojes desajustados.')});
+$('#irCristian').onclick=()=>hacer([2,3].map(nodo=>({nodo,accion:'cristian',protocolo:$('#proto').value,veces:+$('#veces').value||10})),'Las dos PC están pidiendo la hora…','PC2 y PC3 sincronizadas con la PC1.');
+$('#irBerkeley').onclick=()=>hacer([{nodo:1,accion:'berkeley'}],'La PC1 está coordinando…','Todos los relojes adoptaron el promedio.');
+$('#guardar').onclick=async()=>{const r=await pedir('/guardar',{});avisar(r.error||'Guardado en '+r.carpeta,!!r.error)};
+
+$$('.chat').forEach(c=>{const reloj=c.dataset.reloj,op=IDS.map(i=>`<option value="${i}">PC${i}</option>`).join('');
+  c.innerHTML=`<div class="fila"><label>De<select class="de">${op}</select></label><label>Para<select class="a">${op}</select></label>
+  <label>Mensaje<input class="tx" value="hola" maxlength="60"></label><button class="b f" data-x="enviar">Enviar</button><button class="b" data-x="local">Evento local</button>
+  <button class="b" data-x="demo">${reloj==='lamport'?'Cada PC envía 3 mensajes':'Generar concurrencia'}</button><button class="b" data-x="reiniciar">Reiniciar</button></div><div class="dib"></div>`;
+  c.querySelector('.a').value='2';
+  const de=()=>+c.querySelector('.de').value,todos=()=>IDS.map(nodo=>({nodo,accion:'reiniciar',reloj}));
+  c.onclick=async e=>{const x=e.target.dataset.x;if(!x)return;
+    if(x==='enviar')return hacer([{nodo:de(),accion:'enviar',reloj,destino:+c.querySelector('.a').value,texto:c.querySelector('.tx').value}],'Enviando…','Mensaje enviado.');
+    if(x==='local')return hacer([{nodo:de(),accion:'local',reloj}],'','Evento local registrado.');
+    await hacer(todos(),'Reiniciando…','Contadores en cero.');
+    if($('#aviso').className||x==='reiniciar')return;
+    if(reloj==='vectores')return hacer([{nodo:2,accion:'enviar',reloj,destino:3,texto:'hola desde PC2'},{nodo:1,accion:'enviar',reloj,destino:3,texto:'hola desde PC1'}],'PC2 y PC1 envían a PC3…','PC3 recibió dos mensajes que no se conocían entre sí.');
+    for(let k=0;k<3;k++)await hacer(IDS.map(i=>{const o=IDS.filter(j=>j!==i);return{nodo:i,accion:'enviar',reloj,destino:o[(k+i)%2],texto:`mensaje ${k+1} de PC${i}`}}),'Enviando mensajes…','Cada PC envió 3 mensajes.')}});
+
+function mapa(){const red=datos.red,n=datos.nodos,caja=(i,x,y,rol)=>`<rect x="${x}" y="${y}" width="270" height="92" rx="6" fill="#fff" stroke="${COL[i]}" stroke-width="2.5"/><text x="${x+16}" y="${y+27}" style="font-weight:700;fill:${COL[i]}">PC${i} · ${i===1?'computadora física':'máquina virtual'}</text><text x="${x+16}" y="${y+51}">${rol}</text><text x="${x+16}" y="${y+75}" style="fill:var(--suave)">${esc(red[i])}${n[i].error?' · sin conexión':''}</text>`;
+  $('#mapa').innerHTML=`<g stroke="#7b8894" stroke-width="2" fill="none"><path d="M480 112 L300 222M600 112 L780 222M405 268 L675 268"/></g>
+  <text x="340" y="150" text-anchor="end">Cristian: pide la hora</text><text x="340" y="170" text-anchor="end">Berkeley: hora y ajuste</text><text x="740" y="150">Cristian: pide la hora</text><text x="740" y="170">Berkeley: hora y ajuste</text>
+  <text x="540" y="256" text-anchor="middle">Lamport y vectores: entre todas las PC</text>`+caja(1,405,20,'Servidor de tiempo y coordinador')+caja(2,135,222,'Cliente y esclavo')+caja(3,675,222,'Cliente y esclavo')}
+
+const vacio=t=>`<div class="vacio">${t}</div>`;
+function verCristian(){const m=[2,3].flatMap(i=>datos.nodos[i].cristian||[]);if(!m.length)return vacio('Desajusta los relojes y luego sincroniza para ver los tiempos t1, t2 y t3.');
+  const W=1080,H=230,mx=Math.max(...m.map(x=>x.rtt_ms))*1.15,N=Math.max(...m.map(x=>x.n)),X=n=>60+(N>1?(n-1)/(N-1):.5)*(W-150),Y=v=>H-36-v/mx*(H-60);
+  let g='';for(let k=0;k<=3;k++){const v=mx*k/3;g+=`<line x1="60" x2="${W-90}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linea)"/><text x="52" y="${Y(v)+5}" text-anchor="end">${v.toFixed(2)}</text>`}
+  const paso=Math.ceil(N/10);for(let n=1;n<=N;n+=paso)g+=`<text x="${X(n)}" y="${H-12}" text-anchor="middle">${n}</text>`;
+  const fin=[2,3].map(i=>m.filter(x=>x.pc===i).at(-1)).filter(Boolean),cerca=fin.length===2&&Math.abs(Y(fin[0].rtt_ms)-Y(fin[1].rtt_ms))<18;
+  [2,3].forEach(i=>{const s=m.filter(x=>x.pc===i);if(!s.length)return;const u=s.at(-1),otro=fin.find(f=>f.pc!==i);const dy=cerca?(u.rtt_ms>otro.rtt_ms||(u.rtt_ms===otro.rtt_ms&&i===2)?-9:9):0;
+    g+=`<polyline fill="none" stroke="${COL[i]}" stroke-width="2.5" points="${s.map(x=>X(x.n)+','+Y(x.rtt_ms)).join(' ')}"/>`+s.map(x=>`<circle cx="${X(x.n)}" cy="${Y(x.rtt_ms)}" r="${N>40?2:4.5}" fill="${COL[i]}"><title>PC${i}, solicitud ${x.n}: ${x.rtt_ms.toFixed(3)} ms</title></circle>`).join('')+`<text x="${X(u.n)+12}" y="${Y(u.rtt_ms)+5+dy}" style="fill:${COL[i]};font-weight:700">PC${i}</text>`});
+  return `<h3>Primer ajuste de cada PC</h3><div class="t"><table><thead><tr><th>PC</th><th>t1 (envío)</th><th>t2 (servidor)</th><th>t3 (llegada)</th><th>RTT (ms)</th><th>Delay (ms)</th><th>Nuevo_Tiempo</th><th>Ajuste (s)</th></tr></thead><tbody>`+
+  [2,3].map(i=>m.find(x=>x.pc===i)).filter(Boolean).map(x=>`<tr><td style="color:${COL[x.pc]}"><b>PC${x.pc}</b></td><td>${hora(x.t1)}</td><td>${hora(x.t2)}</td><td>${hora(x.t3)}</td><td>${x.rtt_ms.toFixed(3)}</td><td>${x.delay_ms.toFixed(3)}</td><td>${hora(x.nuevo_tiempo)}</td><td>${signo(x.ajuste_s,6)}</td></tr>`).join('')+
+  `</tbody></table></div><h3>RTT de cada solicitud por ${m[0].protocolo.toUpperCase()} (ms)</h3><div class="t"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="RTT en milisegundos de cada solicitud de la PC2 y la PC3">${g}</svg></div>`}
+function verBerkeley(){const b=datos.nodos[1].berkeley;if(!b)return vacio('Desajusta los relojes y ejecuta el algoritmo para ver el promedio y los ajustes.');
+  return `<h3>Hora promedio: ${hora(b.promedio)}</h3><div class="t"><table><thead><tr><th>PC</th><th>Hora antes</th><th>Diferencia con PC1 (s)</th><th>RTT (ms)</th><th>Ajuste ordenado (s)</th><th>Diferencia final (ms)</th></tr></thead><tbody>`+
+  b.filas.map(f=>`<tr><td style="color:${COL[f.pc]}"><b>PC${f.pc}</b></td><td>${hora(f.hora)}</td><td>${signo(f.diferencia_s,6)}</td><td>${f.pc===1?'—':f.rtt_ms.toFixed(3)}</td><td>${signo(f.ajuste_s,6)}</td><td>${f.pc===1?'referencia':f.final_ms==null?'sin confirmar':signo(f.final_ms,3)}</td></tr>`).join('')+`</tbody></table></div>`+
+  (b.sin_respuesta.length?`<p style="color:var(--mal)">No respondió: ${b.sin_respuesta.map(i=>'PC'+i).join(', ')}. Quedó fuera del promedio.</p>`:'')}
+
+function diagrama(tipo){const ev=IDS.flatMap(i=>(datos.nodos[i][tipo]||{eventos:[]}).eventos);
+  if(!ev.length)return vacio('Envía un mensaje para ver el diagrama de espacio y tiempo.');
+  const envio={},col=new Map(),lista=IDS.map(i=>ev.filter(e=>e.pc===i));ev.forEach(e=>{if(e.evento==='envio')envio[e.msg]=e});
+  let cambio=true,vueltas=0;ev.forEach(e=>col.set(e,1));                       // cada evento va despues de sus causas
+  while(cambio&&vueltas++<=ev.length){cambio=false;lista.forEach(l=>l.forEach((e,k)=>{let c=k?col.get(l[k-1])+1:1;if(e.evento==='recepcion'&&envio[e.msg])c=Math.max(c,col.get(envio[e.msg])+1);if(c>col.get(e)){col.set(e,c);cambio=true}}))}
+  const an=tipo==='vectores'?112:88,N=Math.max(...col.values()),W=Math.max(1080,90+N*an),X=e=>90+(col.get(e)-.5)*an,Y=i=>50+(i-1)*105;
+  const conc=new Set(datos.analisis[tipo].concurrentes.flatMap(p=>[p.a,p.b]));
+  let g=`<defs><marker id="f${tipo}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5a6876"/></marker></defs>`;
+  IDS.forEach(i=>g+=`<line x1="60" x2="${W-10}" y1="${Y(i)}" y2="${Y(i)}" stroke="${COL[i]}" stroke-width="2" opacity=".45"/><text x="10" y="${Y(i)+5}" style="font-weight:700;fill:${COL[i]}">PC${i}</text>`);
+  ev.forEach(e=>{const s=e.evento==='recepcion'&&envio[e.msg];if(!s)return;const x1=X(s),y1=Y(s.pc),x2=X(e),y2=Y(e.pc),L=Math.hypot(x2-x1,y2-y1),k=(L-11)/L;
+    g+=`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*k}" y2="${y1+(y2-y1)*k}" stroke="#5a6876" stroke-width="1.6" marker-end="url(#f${tipo})"/>`});
+  ev.forEach(e=>{const x=X(e),y=Y(e.pc),r=tipo==='lamport'?e.reloj:'['+e.reloj.join(', ')+']';
+    g+=`<circle cx="${x}" cy="${y}" r="8" fill="${e.evento==='envio'?COL[e.pc]:'#fff'}" stroke="${COL[e.pc]}" stroke-width="3"><title>${esc(e.evento+' '+(e.msg||'')+' '+(e.texto||''))}</title></circle>`+
+    `<text x="${x}" y="${e.pc===3?y+27:y-16}" text-anchor="middle" style="font-weight:700;stroke:#fff;stroke-width:5;paint-order:stroke">${r}</text>`});
+  const a=datos.analisis[tipo],mal=a.mensajes.filter(m=>!m.cumple).length,f=r=>Array.isArray(r)?'['+r.join(', ')+']':r;
+  return `<div class="t"><svg width="${W}" height="290" viewBox="0 0 ${W} 290" role="img" aria-label="Diagrama de espacio y tiempo con los eventos de cada PC">${g}</svg></div><p class="suave">Círculo lleno: envío. Círculo vacío: recepción o evento local. El número es el reloj después del evento.</p>`+
+  (tipo==='vectores'?`<h3>Envíos concurrentes: ${a.concurrentes.length}</h3>`+(a.concurrentes.length?a.concurrentes.slice(0,8).map(p=>`<div>Mensaje ${p.a} ${f(p.va)} <b>||</b> mensaje ${p.b} ${f(p.vb)}</div>`).join('')+(a.concurrentes.length>8?`<div class="suave">y ${a.concurrentes.length-8} más</div>`:''):''):'')+
+  (a.mensajes.length?`<h3>Causalidad: ${mal?mal+' errores':'se cumple en los '+a.mensajes.length+' mensajes'}</h3><div class="t"><table><thead><tr><th>Mensaje</th><th>De</th><th>Para</th><th>Reloj al enviar</th><th>Reloj al recibir</th><th>Envío antes que recepción</th></tr></thead><tbody>`+
+  a.mensajes.map(m=>`<tr><td>${m.msg}</td><td>PC${m.de}</td><td>PC${m.a}</td><td>${f(m.envio)}</td><td>${f(m.recepcion)}</td><td>${m.cumple?'Cumple':'No cumple'}</td></tr>`).join('')+`</tbody></table></div>`:'')+
+  (a.sin_recepcion.length?`<p style="color:var(--mal)">Sin recepción registrada: ${a.sin_recepcion.join(', ')}</p>`:'')}
+
+const previo={};function poner(el,h){if(!el||previo[el.id||el.dataset.k]===h)return;previo[el.id||el.dataset.k]=h;el.innerHTML=h}
+$$('.dib').forEach((d,i)=>d.dataset.k='dib'+i);
+function relojes(){if(!datos)return;const pasado=(performance.now()-cuando)/1000;
+  IDS.forEach(i=>{const e=datos.nodos[i],r=$('#r'+i);if(r)r.textContent=e.error?'Sin conexión':hora(e.ahoraPanel+pasado,false)})}
+async function actualizar(){let d;try{d=await pedir('/red')}catch{avisar('El nodo de este panel no responde. Revisa su terminal.',true);return}
+  datos=d;cuando=performance.now();const base=d.nodos[d.panel].ahora;
+  IDS.forEach(i=>{const e=d.nodos[i];if(!e.error)e.ahoraPanel=base+e.diferencia-(d.nodos[d.panel].diferencia||0)});
+  poner($('#red'),IDS.map(i=>{const e=d.nodos[i];return`<div class="pc ${e.error?'caida':''}" style="--c:${COL[i]}"><b>PC${i}</b> <span class="suave">${esc(d.red[i])}</span><div class="reloj" id="r${i}"></div><small id="d${i}"></small></div>`}).join(''));
+  IDS.forEach(i=>{const e=d.nodos[i];$('#d'+i).textContent=e.error?'Inicia nodo.py en esta PC':i===1?'Servidor y coordinador':'Diferencia con PC1: '+signo(Math.abs(e.diferencia)<.005?0:e.diferencia,2)+' s'});relojes();
+  mapa();poner($('#rCristian'),verCristian());poner($('#rBerkeley'),verBerkeley());$$('.dib').forEach(x=>poner(x,diagrama(x.parentNode.dataset.reloj)));
+  poner($('#logs'),IDS.map(i=>`<h3>PC${i}</h3><pre>${esc((d.nodos[i].log||['Sin conexión']).slice().reverse().join('\n'))}</pre>`).join(''))}
+abrir(TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'arquitectura');
+(async function ciclo(){if(!ocupado)await actualizar();setTimeout(ciclo,1500)})();setInterval(relojes,200);
+</script></body></html>

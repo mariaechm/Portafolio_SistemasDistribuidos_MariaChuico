@@ -1,0 +1,863 @@
+{
+ "panel": 1,
+ "red": {
+  "1": "192.168.122.1",
+  "2": "192.168.122.11",
+  "3": "192.168.122.12"
+ },
+ "nodos": {
+  "1": {
+   "id": 1,
+   "ahora": 1798433074.2572327,
+   "desfase": 60.028181632359825,
+   "cristian": [],
+   "berkeley": {
+    "promedio": 1798432492.4401324,
+    "filas": [
+     {
+      "pc": 1,
+      "hora": 1798432432.4119508,
+      "diferencia_s": 0.0,
+      "rtt_ms": 0.0,
+      "ajuste_s": 60.028181632359825,
+      "final_ms": 0.0
+     },
+     {
+      "pc": 2,
+      "hora": 1798432732.439781,
+      "diferencia_s": 300.02783012390137,
+      "rtt_ms": 0.8352520017069764,
+      "ajuste_s": -239.99964849154154,
+      "final_ms": -0.2808570861816406
+     },
+     {
+      "pc": 3,
+      "hora": 1798432312.4686656,
+      "diferencia_s": -119.9432852268219,
+      "rtt_ms": 0.727242004359141,
+      "ajuste_s": 179.97146685918173,
+      "final_ms": -0.04744529724121094
+     }
+    ],
+    "sin_respuesta": []
+   },
+   "lamport": {
+    "reloj": 8,
+    "eventos": [
+     {
+      "pc": 1,
+      "n": 1,
+      "evento": "envio",
+      "antes": 0,
+      "reloj": 1,
+      "hora": 1798432652.6810987,
+      "msg": "1-1",
+      "a": 3,
+      "texto": "mensaje 1 de PC1"
+     },
+     {
+      "pc": 1,
+      "n": 2,
+      "evento": "recepcion",
+      "antes": 1,
+      "reloj": 2,
+      "hora": 1798432652.6814647,
+      "msg": "2-1",
+      "de": 2,
+      "reloj_mensaje": 1,
+      "texto": "mensaje 1 de PC2"
+     },
+     {
+      "pc": 1,
+      "n": 3,
+      "evento": "envio",
+      "antes": 2,
+      "reloj": 3,
+      "hora": 1798432652.9552977,
+      "msg": "1-2",
+      "a": 2,
+      "texto": "mensaje 2 de PC1"
+     },
+     {
+      "pc": 1,
+      "n": 4,
+      "evento": "recepcion",
+      "antes": 3,
+      "reloj": 5,
+      "hora": 1798432652.9556534,
+      "msg": "3-2",
+      "de": 3,
+      "reloj_mensaje": 4,
+      "texto": "mensaje 2 de PC3"
+     },
+     {
+      "pc": 1,
+      "n": 5,
+      "evento": "envio",
+      "antes": 5,
+      "reloj": 6,
+      "hora": 1798432653.2259033,
+      "msg": "1-3",
+      "a": 3,
+      "texto": "mensaje 3 de PC1"
+     },
+     {
+      "pc": 1,
+      "n": 6,
+      "evento": "recepcion",
+      "antes": 6,
+      "reloj": 8,
+      "hora": 1798432653.2260013,
+      "msg": "2-3",
+      "de": 2,
+      "reloj_mensaje": 7,
+      "texto": "mensaje 3 de PC2"
+     }
+    ]
+   },
+   "vectores": {
+    "reloj": [
+     1,
+     0,
+     0
+    ],
+    "eventos": [
+     {
+      "pc": 1,
+      "n": 1,
+      "evento": "envio",
+      "antes": [
+       0,
+       0,
+       0
+      ],
+      "reloj": [
+       1,
+       0,
+       0
+      ],
+      "hora": 1798432946.5891495,
+      "msg": "1-1",
+      "a": 3,
+      "texto": "hola desde PC1"
+     }
+    ]
+   },
+   "log": [
+    "22:49:31.772 PC1 nodo listo | servidor de tiempo y coordinador | panel: http://localhost:8501",
+    "22:56:57.836 PC1 [RELOJ] desfase puesto a mano: +0.000 s",
+    "22:57:33.924 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:33.923",
+    "22:57:33.924 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:33.924",
+    "22:57:34.224 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:34.224",
+    "22:57:34.224 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:34.224",
+    "22:57:34.525 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:34.525",
+    "22:57:34.525 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:34.525",
+    "22:57:34.827 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:34.826",
+    "22:57:34.827 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:34.827",
+    "22:57:35.128 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:35.128",
+    "22:57:35.128 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:35.128",
+    "22:57:35.429 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:35.429",
+    "22:57:35.429 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:35.429",
+    "22:57:35.730 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:35.729",
+    "22:57:35.730 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:35.730",
+    "22:57:36.030 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:36.030",
+    "22:57:36.030 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:36.030",
+    "22:57:36.331 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:36.331",
+    "22:57:36.332 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:36.332",
+    "22:57:36.632 PC1 [CRISTIAN] PC3 pide la hora (UDP) -> t2 = 22:57:36.632",
+    "22:57:36.633 PC1 [CRISTIAN] PC2 pide la hora (UDP) -> t2 = 22:57:36.633",
+    "23:32:44.412 PC1 [RELOJ] desfase puesto a mano: +0.000 s",
+    "23:33:22.155 PC1 [RELOJ] desfase puesto a mano: +0.000 s",
+    "23:34:52.440 PC1 [BERKELEY] PC1: diferencia +0.000000 s -> ajuste +60.028182 s",
+    "23:34:52.440 PC1 [BERKELEY] PC2: diferencia +300.027830 s -> ajuste -239.999648 s",
+    "23:34:52.440 PC1 [BERKELEY] PC3: diferencia -119.943285 s -> ajuste +179.971467 s",
+    "23:34:52.441 PC1 [BERKELEY] promedio de 3 relojes: 23:34:52.440",
+    "23:38:32.709 PC1 [LAMPORT] envio 1-1: 0 -> 1",
+    "23:38:32.709 PC1 [LAMPORT] recepcion 2-1: 1 -> 2",
+    "23:38:32.983 PC1 [LAMPORT] envio 1-2: 2 -> 3",
+    "23:38:32.983 PC1 [LAMPORT] recepcion 3-2: 3 -> 5",
+    "23:38:33.254 PC1 [LAMPORT] envio 1-3: 5 -> 6",
+    "23:38:33.254 PC1 [LAMPORT] recepcion 2-3: 6 -> 8",
+    "23:43:26.617 PC1 [VECTORES] envio 1-1: [0, 0, 0] -> [1, 0, 0]"
+   ],
+   "diferencia": 0.0
+  },
+  "2": {
+   "id": 2,
+   "ahora": 1798433074.2725136,
+   "desfase": 60.000351508458465,
+   "cristian": [
+    {
+     "pc": 2,
+     "n": 1,
+     "protocolo": "udp",
+     "t1": 1798429953.9234524,
+     "t2": 1798430253.9241264,
+     "t3": 1798429953.9240925,
+     "rtt_ms": 0.6402050000815507,
+     "delay_ms": 0.32010250004077534,
+     "nuevo_tiempo": 1798430253.9244466,
+     "ajuste_s": 300.00035405158997
+    },
+    {
+     "pc": 2,
+     "n": 2,
+     "protocolo": "udp",
+     "t1": 1798430254.2248297,
+     "t2": 1798430254.224921,
+     "t3": 1798430254.2250965,
+     "rtt_ms": 0.26671599994188,
+     "delay_ms": 0.13335799997094,
+     "nuevo_tiempo": 1798430254.2250543,
+     "ajuste_s": -4.220008850097656e-05
+    },
+    {
+     "pc": 2,
+     "n": 3,
+     "protocolo": "udp",
+     "t1": 1798430254.5254793,
+     "t2": 1798430254.525676,
+     "t3": 1798430254.5260482,
+     "rtt_ms": 0.5689260001418006,
+     "delay_ms": 0.2844630000709003,
+     "nuevo_tiempo": 1798430254.5259604,
+     "ajuste_s": -8.7738037109375e-05
+    },
+    {
+     "pc": 2,
+     "n": 4,
+     "protocolo": "udp",
+     "t1": 1798430254.8264658,
+     "t2": 1798430254.8271358,
+     "t3": 1798430254.82731,
+     "rtt_ms": 0.8441899999525049,
+     "delay_ms": 0.42209499997625244,
+     "nuevo_tiempo": 1798430254.8275578,
+     "ajuste_s": 0.00024771690368652344
+    },
+    {
+     "pc": 2,
+     "n": 5,
+     "protocolo": "udp",
+     "t1": 1798430255.1280131,
+     "t2": 1798430255.1280468,
+     "t3": 1798430255.1285427,
+     "rtt_ms": 0.5296250001265435,
+     "delay_ms": 0.2648125000632717,
+     "nuevo_tiempo": 1798430255.1283116,
+     "ajuste_s": -0.00023102760314941406
+    },
+    {
+     "pc": 2,
+     "n": 6,
+     "protocolo": "udp",
+     "t1": 1798430255.4288435,
+     "t2": 1798430255.4293315,
+     "t3": 1798430255.4294877,
+     "rtt_ms": 0.6442010001137533,
+     "delay_ms": 0.3221005000568766,
+     "nuevo_tiempo": 1798430255.4296536,
+     "ajuste_s": 0.0001659393310546875
+    },
+    {
+     "pc": 2,
+     "n": 7,
+     "protocolo": "udp",
+     "t1": 1798430255.7300272,
+     "t2": 1798430255.7301111,
+     "t3": 1798430255.7303352,
+     "rtt_ms": 0.30795400016359054,
+     "delay_ms": 0.15397700008179527,
+     "nuevo_tiempo": 1798430255.7302651,
+     "ajuste_s": -7.009506225585938e-05
+    },
+    {
+     "pc": 2,
+     "n": 8,
+     "protocolo": "udp",
+     "t1": 1798430256.0305834,
+     "t2": 1798430256.0308046,
+     "t3": 1798430256.0310543,
+     "rtt_ms": 0.4707900000084919,
+     "delay_ms": 0.23539500000424596,
+     "nuevo_tiempo": 1798430256.03104,
+     "ajuste_s": -1.430511474609375e-05
+    },
+    {
+     "pc": 2,
+     "n": 9,
+     "protocolo": "udp",
+     "t1": 1798430256.3314753,
+     "t2": 1798430256.3320649,
+     "t3": 1798430256.332293,
+     "rtt_ms": 0.8178359998964879,
+     "delay_ms": 0.40891799994824396,
+     "nuevo_tiempo": 1798430256.3324738,
+     "ajuste_s": 0.00018072128295898438
+    },
+    {
+     "pc": 2,
+     "n": 10,
+     "protocolo": "udp",
+     "t1": 1798430256.6330972,
+     "t2": 1798430256.6331449,
+     "t3": 1798430256.6334817,
+     "rtt_ms": 0.38468499997179606,
+     "delay_ms": 0.19234249998589803,
+     "nuevo_tiempo": 1798430256.6333373,
+     "ajuste_s": -0.00014448165893554688
+    }
+   ],
+   "berkeley": null,
+   "lamport": {
+    "reloj": 8,
+    "eventos": [
+     {
+      "pc": 2,
+      "n": 1,
+      "evento": "envio",
+      "antes": 0,
+      "reloj": 1,
+      "hora": 1798432652.7163124,
+      "msg": "2-1",
+      "a": 1,
+      "texto": "mensaje 1 de PC2"
+     },
+     {
+      "pc": 2,
+      "n": 2,
+      "evento": "recepcion",
+      "antes": 1,
+      "reloj": 4,
+      "hora": 1798432652.7174058,
+      "msg": "3-1",
+      "de": 3,
+      "reloj_mensaje": 3,
+      "texto": "mensaje 1 de PC3"
+     },
+     {
+      "pc": 2,
+      "n": 3,
+      "evento": "envio",
+      "antes": 4,
+      "reloj": 5,
+      "hora": 1798432652.9909995,
+      "msg": "2-2",
+      "a": 3,
+      "texto": "mensaje 2 de PC2"
+     },
+     {
+      "pc": 2,
+      "n": 4,
+      "evento": "recepcion",
+      "antes": 5,
+      "reloj": 6,
+      "hora": 1798432652.9916513,
+      "msg": "1-2",
+      "de": 1,
+      "reloj_mensaje": 3,
+      "texto": "mensaje 2 de PC1"
+     },
+     {
+      "pc": 2,
+      "n": 5,
+      "evento": "envio",
+      "antes": 6,
+      "reloj": 7,
+      "hora": 1798432653.2611268,
+      "msg": "2-3",
+      "a": 1,
+      "texto": "mensaje 3 de PC2"
+     },
+     {
+      "pc": 2,
+      "n": 6,
+      "evento": "recepcion",
+      "antes": 7,
+      "reloj": 8,
+      "hora": 1798432653.2614224,
+      "msg": "3-3",
+      "de": 3,
+      "reloj_mensaje": 7,
+      "texto": "mensaje 3 de PC3"
+     }
+    ]
+   },
+   "vectores": {
+    "reloj": [
+     0,
+     1,
+     0
+    ],
+    "eventos": [
+     {
+      "pc": 2,
+      "n": 1,
+      "evento": "envio",
+      "antes": [
+       0,
+       0,
+       0
+      ],
+      "reloj": [
+       0,
+       1,
+       0
+      ],
+      "hora": 1798432946.6314976,
+      "msg": "2-1",
+      "a": 3,
+      "texto": "hola desde PC2"
+     }
+    ]
+   },
+   "log": [
+    "22:49:51.833 PC2 nodo listo | cliente y esclavo | panel: http://localhost:8502",
+    "22:51:57.838 PC2 [RELOJ] desfase puesto a mano: -300.000 s",
+    "22:57:33.924 PC2 [CRISTIAN] 1: t1=22:52:33.923 t2=22:57:33.924 t3=22:52:33.924 RTT=0.640 ms Delay=0.320 ms ajuste=+300.000354 s",
+    "22:57:34.225 PC2 [CRISTIAN] 2: t1=22:57:34.224 t2=22:57:34.224 t3=22:57:34.225 RTT=0.267 ms Delay=0.133 ms ajuste=-0.000042 s",
+    "22:57:34.526 PC2 [CRISTIAN] 3: t1=22:57:34.525 t2=22:57:34.525 t3=22:57:34.526 RTT=0.569 ms Delay=0.284 ms ajuste=-0.000088 s",
+    "22:57:34.827 PC2 [CRISTIAN] 4: t1=22:57:34.826 t2=22:57:34.827 t3=22:57:34.827 RTT=0.844 ms Delay=0.422 ms ajuste=+0.000248 s",
+    "22:57:35.128 PC2 [CRISTIAN] 5: t1=22:57:35.128 t2=22:57:35.128 t3=22:57:35.128 RTT=0.530 ms Delay=0.265 ms ajuste=-0.000231 s",
+    "22:57:35.429 PC2 [CRISTIAN] 6: t1=22:57:35.428 t2=22:57:35.429 t3=22:57:35.429 RTT=0.644 ms Delay=0.322 ms ajuste=+0.000166 s",
+    "22:57:35.730 PC2 [CRISTIAN] 7: t1=22:57:35.730 t2=22:57:35.730 t3=22:57:35.730 RTT=0.308 ms Delay=0.154 ms ajuste=-0.000070 s",
+    "22:57:36.031 PC2 [CRISTIAN] 8: t1=22:57:36.030 t2=22:57:36.030 t3=22:57:36.031 RTT=0.471 ms Delay=0.235 ms ajuste=-0.000014 s",
+    "22:57:36.332 PC2 [CRISTIAN] 9: t1=22:57:36.331 t2=22:57:36.332 t3=22:57:36.332 RTT=0.818 ms Delay=0.409 ms ajuste=+0.000181 s",
+    "22:57:36.633 PC2 [CRISTIAN] 10: t1=22:57:36.633 t2=22:57:36.633 t3=22:57:36.633 RTT=0.385 ms Delay=0.192 ms ajuste=-0.000144 s",
+    "23:27:44.440 PC2 [RELOJ] desfase puesto a mano: -300.000 s",
+    "23:38:22.183 PC2 [RELOJ] desfase puesto a mano: +300.000 s",
+    "23:38:52.439 PC2 [BERKELEY] el coordinador pide mi hora -> 23:38:52.439",
+    "23:34:52.440 PC2 [BERKELEY] ajusto mi reloj sumando -239.999648 s -> 23:34:52.440",
+    "23:34:52.441 PC2 [BERKELEY] el coordinador pide mi hora -> 23:34:52.441",
+    "23:38:32.716 PC2 [LAMPORT] envio 2-1: 0 -> 1",
+    "23:38:32.717 PC2 [LAMPORT] recepcion 3-1: 1 -> 4",
+    "23:38:32.991 PC2 [LAMPORT] envio 2-2: 4 -> 5",
+    "23:38:32.992 PC2 [LAMPORT] recepcion 1-2: 5 -> 6",
+    "23:38:33.261 PC2 [LAMPORT] envio 2-3: 6 -> 7",
+    "23:38:33.261 PC2 [LAMPORT] recepcion 3-3: 7 -> 8",
+    "23:43:26.631 PC2 [VECTORES] envio 2-1: [0, 0, 0] -> [0, 1, 0]"
+   ],
+   "diferencia": 0.015002012252807617
+  },
+  "3": {
+   "id": 3,
+   "ahora": 1798433074.2848842,
+   "desfase": 59.97146685918173,
+   "cristian": [
+    {
+     "pc": 3,
+     "n": 1,
+     "protocolo": "udp",
+     "t1": 1798430073.9354658,
+     "t2": 1798430253.9238486,
+     "t3": 1798430073.9358573,
+     "rtt_ms": 0.39144599986684625,
+     "delay_ms": 0.19572299993342313,
+     "nuevo_tiempo": 1798430253.9240444,
+     "ajuste_s": 179.98818707466125
+    },
+    {
+     "pc": 3,
+     "n": 2,
+     "protocolo": "udp",
+     "t1": 1798430254.2245414,
+     "t2": 1798430254.2247956,
+     "t3": 1798430254.2248967,
+     "rtt_ms": 0.3551709999101149,
+     "delay_ms": 0.17758549995505746,
+     "nuevo_tiempo": 1798430254.2249732,
+     "ajuste_s": 7.653236389160156e-05
+    },
+    {
+     "pc": 3,
+     "n": 3,
+     "protocolo": "udp",
+     "t1": 1798430254.5254169,
+     "t2": 1798430254.5259001,
+     "t3": 1798430254.5260837,
+     "rtt_ms": 0.6669530000635859,
+     "delay_ms": 0.33347650003179297,
+     "nuevo_tiempo": 1798430254.5262337,
+     "ajuste_s": 0.0001499652862548828
+    },
+    {
+     "pc": 3,
+     "n": 4,
+     "protocolo": "udp",
+     "t1": 1798430254.826741,
+     "t2": 1798430254.8268795,
+     "t3": 1798430254.8272872,
+     "rtt_ms": 0.5461219998323941,
+     "delay_ms": 0.27306099991619703,
+     "nuevo_tiempo": 1798430254.8271525,
+     "ajuste_s": -0.0001347064971923828
+    },
+    {
+     "pc": 3,
+     "n": 5,
+     "protocolo": "udp",
+     "t1": 1798430255.127682,
+     "t2": 1798430255.1282563,
+     "t3": 1798430255.1284819,
+     "rtt_ms": 0.7999070001005748,
+     "delay_ms": 0.3999535000502874,
+     "nuevo_tiempo": 1798430255.1286564,
+     "ajuste_s": 0.00017452239990234375
+    },
+    {
+     "pc": 3,
+     "n": 6,
+     "protocolo": "udp",
+     "t1": 1798430255.42901,
+     "t2": 1798430255.4290955,
+     "t3": 1798430255.4294925,
+     "rtt_ms": 0.4826439999305876,
+     "delay_ms": 0.2413219999652938,
+     "nuevo_tiempo": 1798430255.4293368,
+     "ajuste_s": -0.0001556873321533203
+    },
+    {
+     "pc": 3,
+     "n": 7,
+     "protocolo": "udp",
+     "t1": 1798430255.7297199,
+     "t2": 1798430255.72996,
+     "t3": 1798430255.7304378,
+     "rtt_ms": 0.7178580001436785,
+     "delay_ms": 0.35892900007183925,
+     "nuevo_tiempo": 1798430255.7303188,
+     "ajuste_s": -0.00011897087097167969
+    },
+    {
+     "pc": 3,
+     "n": 8,
+     "protocolo": "udp",
+     "t1": 1798430256.030548,
+     "t2": 1798430256.0309372,
+     "t3": 1798430256.0308664,
+     "rtt_ms": 0.3183909998369927,
+     "delay_ms": 0.15919549991849635,
+     "nuevo_tiempo": 1798430256.0310965,
+     "ajuste_s": 0.0002300739288330078
+    },
+    {
+     "pc": 3,
+     "n": 9,
+     "protocolo": "udp",
+     "t1": 1798430256.3314843,
+     "t2": 1798430256.3318348,
+     "t3": 1798430256.3321056,
+     "rtt_ms": 0.6213820001903514,
+     "delay_ms": 0.3106910000951757,
+     "nuevo_tiempo": 1798430256.3321455,
+     "ajuste_s": 3.981590270996094e-05
+    },
+    {
+     "pc": 3,
+     "n": 10,
+     "protocolo": "udp",
+     "t1": 1798430256.632533,
+     "t2": 1798430256.6327844,
+     "t3": 1798430256.6330094,
+     "rtt_ms": 0.4762600001413375,
+     "delay_ms": 0.23813000007066876,
+     "nuevo_tiempo": 1798430256.6330225,
+     "ajuste_s": 1.3113021850585938e-05
+    }
+   ],
+   "berkeley": null,
+   "lamport": {
+    "reloj": 8,
+    "eventos": [
+     {
+      "pc": 3,
+      "n": 1,
+      "evento": "recepcion",
+      "antes": 0,
+      "reloj": 2,
+      "hora": 1798432652.749814,
+      "msg": "1-1",
+      "de": 1,
+      "reloj_mensaje": 1,
+      "texto": "mensaje 1 de PC1"
+     },
+     {
+      "pc": 3,
+      "n": 2,
+      "evento": "envio",
+      "antes": 2,
+      "reloj": 3,
+      "hora": 1798432652.7507515,
+      "msg": "3-1",
+      "a": 2,
+      "texto": "mensaje 1 de PC3"
+     },
+     {
+      "pc": 3,
+      "n": 3,
+      "evento": "envio",
+      "antes": 3,
+      "reloj": 4,
+      "hora": 1798432653.0241656,
+      "msg": "3-2",
+      "a": 1,
+      "texto": "mensaje 2 de PC3"
+     },
+     {
+      "pc": 3,
+      "n": 4,
+      "evento": "recepcion",
+      "antes": 4,
+      "reloj": 6,
+      "hora": 1798432653.0249264,
+      "msg": "2-2",
+      "de": 2,
+      "reloj_mensaje": 5,
+      "texto": "mensaje 2 de PC2"
+     },
+     {
+      "pc": 3,
+      "n": 5,
+      "evento": "envio",
+      "antes": 6,
+      "reloj": 7,
+      "hora": 1798432653.294528,
+      "msg": "3-3",
+      "a": 2,
+      "texto": "mensaje 3 de PC3"
+     },
+     {
+      "pc": 3,
+      "n": 6,
+      "evento": "recepcion",
+      "antes": 7,
+      "reloj": 8,
+      "hora": 1798432653.2948546,
+      "msg": "1-3",
+      "de": 1,
+      "reloj_mensaje": 6,
+      "texto": "mensaje 3 de PC1"
+     }
+    ]
+   },
+   "vectores": {
+    "reloj": [
+     1,
+     1,
+     2
+    ],
+    "eventos": [
+     {
+      "pc": 3,
+      "n": 1,
+      "evento": "recepcion",
+      "antes": [
+       0,
+       0,
+       0
+      ],
+      "reloj": [
+       1,
+       0,
+       1
+      ],
+      "hora": 1798432946.670815,
+      "msg": "1-1",
+      "de": 1,
+      "reloj_mensaje": [
+       1,
+       0,
+       0
+      ],
+      "texto": "hola desde PC1"
+     },
+     {
+      "pc": 3,
+      "n": 2,
+      "evento": "recepcion",
+      "antes": [
+       1,
+       0,
+       1
+      ],
+      "reloj": [
+       1,
+       1,
+       2
+      ],
+      "hora": 1798432946.671272,
+      "msg": "2-1",
+      "de": 2,
+      "reloj_mensaje": [
+       0,
+       1,
+       0
+      ],
+      "texto": "hola desde PC2"
+     }
+    ]
+   },
+   "log": [
+    "22:50:10.144 PC3 nodo listo | cliente y esclavo | panel: http://localhost:8503",
+    "22:53:57.852 PC3 [RELOJ] desfase puesto a mano: -180.000 s",
+    "22:57:33.924 PC3 [CRISTIAN] 1: t1=22:54:33.935 t2=22:57:33.923 t3=22:54:33.935 RTT=0.391 ms Delay=0.196 ms ajuste=+179.988187 s",
+    "22:57:34.225 PC3 [CRISTIAN] 2: t1=22:57:34.224 t2=22:57:34.224 t3=22:57:34.224 RTT=0.355 ms Delay=0.178 ms ajuste=+0.000077 s",
+    "22:57:34.526 PC3 [CRISTIAN] 3: t1=22:57:34.525 t2=22:57:34.525 t3=22:57:34.526 RTT=0.667 ms Delay=0.333 ms ajuste=+0.000150 s",
+    "22:57:34.827 PC3 [CRISTIAN] 4: t1=22:57:34.826 t2=22:57:34.826 t3=22:57:34.827 RTT=0.546 ms Delay=0.273 ms ajuste=-0.000135 s",
+    "22:57:35.128 PC3 [CRISTIAN] 5: t1=22:57:35.127 t2=22:57:35.128 t3=22:57:35.128 RTT=0.800 ms Delay=0.400 ms ajuste=+0.000175 s",
+    "22:57:35.429 PC3 [CRISTIAN] 6: t1=22:57:35.429 t2=22:57:35.429 t3=22:57:35.429 RTT=0.483 ms Delay=0.241 ms ajuste=-0.000156 s",
+    "22:57:35.730 PC3 [CRISTIAN] 7: t1=22:57:35.729 t2=22:57:35.729 t3=22:57:35.730 RTT=0.718 ms Delay=0.359 ms ajuste=-0.000119 s",
+    "22:57:36.031 PC3 [CRISTIAN] 8: t1=22:57:36.030 t2=22:57:36.030 t3=22:57:36.030 RTT=0.318 ms Delay=0.159 ms ajuste=+0.000230 s",
+    "22:57:36.332 PC3 [CRISTIAN] 9: t1=22:57:36.331 t2=22:57:36.331 t3=22:57:36.332 RTT=0.621 ms Delay=0.311 ms ajuste=+0.000040 s",
+    "22:57:36.633 PC3 [CRISTIAN] 10: t1=22:57:36.632 t2=22:57:36.632 t3=22:57:36.633 RTT=0.476 ms Delay=0.238 ms ajuste=+0.000013 s",
+    "23:29:44.468 PC3 [RELOJ] desfase puesto a mano: -180.000 s",
+    "23:31:22.212 PC3 [RELOJ] desfase puesto a mano: -120.000 s",
+    "23:31:52.468 PC3 [BERKELEY] el coordinador pide mi hora -> 23:31:52.468",
+    "23:34:52.440 PC3 [BERKELEY] ajusto mi reloj sumando +179.971467 s -> 23:34:52.440",
+    "23:34:52.441 PC3 [BERKELEY] el coordinador pide mi hora -> 23:34:52.441",
+    "23:38:32.721 PC3 [LAMPORT] recepcion 1-1: 0 -> 2",
+    "23:38:32.722 PC3 [LAMPORT] envio 3-1: 2 -> 3",
+    "23:38:32.995 PC3 [LAMPORT] envio 3-2: 3 -> 4",
+    "23:38:32.996 PC3 [LAMPORT] recepcion 2-2: 4 -> 6",
+    "23:38:33.265 PC3 [LAMPORT] envio 3-3: 6 -> 7",
+    "23:38:33.266 PC3 [LAMPORT] recepcion 1-3: 7 -> 8",
+    "23:43:26.642 PC3 [VECTORES] recepcion 1-1: [0, 0, 0] -> [1, 0, 1]",
+    "23:43:26.642 PC3 [VECTORES] recepcion 2-1: [1, 0, 1] -> [1, 1, 2]"
+   ],
+   "diferencia": 0.027221202850341797
+  }
+ },
+ "analisis": {
+  "lamport": {
+   "mensajes": [
+    {
+     "msg": "2-1",
+     "de": 2,
+     "a": 1,
+     "envio": 1,
+     "recepcion": 2,
+     "cumple": true
+    },
+    {
+     "msg": "3-2",
+     "de": 3,
+     "a": 1,
+     "envio": 4,
+     "recepcion": 5,
+     "cumple": true
+    },
+    {
+     "msg": "2-3",
+     "de": 2,
+     "a": 1,
+     "envio": 7,
+     "recepcion": 8,
+     "cumple": true
+    },
+    {
+     "msg": "3-1",
+     "de": 3,
+     "a": 2,
+     "envio": 3,
+     "recepcion": 4,
+     "cumple": true
+    },
+    {
+     "msg": "1-2",
+     "de": 1,
+     "a": 2,
+     "envio": 3,
+     "recepcion": 6,
+     "cumple": true
+    },
+    {
+     "msg": "3-3",
+     "de": 3,
+     "a": 2,
+     "envio": 7,
+     "recepcion": 8,
+     "cumple": true
+    },
+    {
+     "msg": "1-1",
+     "de": 1,
+     "a": 3,
+     "envio": 1,
+     "recepcion": 2,
+     "cumple": true
+    },
+    {
+     "msg": "2-2",
+     "de": 2,
+     "a": 3,
+     "envio": 5,
+     "recepcion": 6,
+     "cumple": true
+    },
+    {
+     "msg": "1-3",
+     "de": 1,
+     "a": 3,
+     "envio": 6,
+     "recepcion": 8,
+     "cumple": true
+    }
+   ],
+   "sin_recepcion": [],
+   "concurrentes": []
+  },
+  "vectores": {
+   "mensajes": [
+    {
+     "msg": "1-1",
+     "de": 1,
+     "a": 3,
+     "envio": [
+      1,
+      0,
+      0
+     ],
+     "recepcion": [
+      1,
+      0,
+      1
+     ],
+     "cumple": true
+    },
+    {
+     "msg": "2-1",
+     "de": 2,
+     "a": 3,
+     "envio": [
+      0,
+      1,
+      0
+     ],
+     "recepcion": [
+      1,
+      1,
+      2
+     ],
+     "cumple": true
+    }
+   ],
+   "sin_recepcion": [],
+   "concurrentes": [
+    {
+     "a": "1-1",
+     "va": [
+      1,
+      0,
+      0
+     ],
+     "b": "2-1",
+     "vb": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

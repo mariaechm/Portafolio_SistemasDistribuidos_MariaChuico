@@ -1,0 +1,5 @@
+pc,n,evento,antes,reloj,hora,msg,a,texto,de,reloj_mensaje
+1,1,envio,"[0, 0, 0]","[1, 0, 0]",1798432946.5891495,1-1,3,hola desde PC1,,
+2,1,envio,"[0, 0, 0]","[0, 1, 0]",1798432946.6314976,2-1,3,hola desde PC2,,
+3,1,recepcion,"[0, 0, 0]","[1, 0, 1]",1798432946.670815,1-1,,hola desde PC1,1,"[1, 0, 0]"
+3,2,recepcion,"[1, 0, 1]","[1, 1, 2]",1798432946.671272,2-1,,hola desde PC2,2,"[0, 1, 0]"
