@@ -92,6 +92,7 @@ flowchart LR
 ```text
 Portafolio_SistemasDistribuidos_MariaChuico/
 ├── README.md
+├── imagenes/     una captura por práctica
 ├── Unidad_1/
 │   ├── APE1/     informe
 │   ├── APE2/     informe y código (Python)
@@ -169,6 +170,13 @@ flowchart LR
     U -->|streaming| CDN["CDN<br/>(audio cifrado)"]
 ```
 
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape01.png" alt="Diagrama de la arquitectura propuesta para el caso de Spotify" width="430"><br>
+  <em>Diagrama de la arquitectura propuesta para el caso de Spotify.</em>
+</p>
+
 **Conclusión.** Ninguna arquitectura es la mejor en todos los casos. P2P sigue funcionando si cae un nodo, mientras que la arquitectura multicapa facilita los cambios sin afectar a todo el sistema.
 
 ---
@@ -209,6 +217,13 @@ python3 cliente.py "Hola mundo"
 
 **Resultado esperado:** el cliente muestra `Respuesta recibida: 'ODNUM ALOH'`.
 
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape02.png" alt="Consola del cliente: envía cuatro mensajes y recibe cada respuesta" width="505"><br>
+  <em>Consola del cliente: envía cuatro mensajes y recibe cada respuesta.</em>
+</p>
+
 **Conclusión.** El cliente y el servidor están desacoplados: solo comparten las rutas y el formato del mensaje. El modelo es sencillo, pero un sistema real usaría sockets o colas de mensajes.
 
 ---
@@ -243,6 +258,13 @@ npm run dev
 ```
 
 **Resultado esperado:** la interfaz en <http://localhost:5173> permite ejecutar los ejercicios. También se pueden consultar directamente, por ejemplo en <http://localhost:8080/api/ejercicios/1/estacionamiento>.
+
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape03.png" alt="Ejercicio 2 (cajero): con el mutex activo, el saldo fue correcto en las 50 ejecuciones" width="520"><br>
+  <em>Ejercicio 2 (cajero): con el mutex activo, el saldo fue correcto en las 50 ejecuciones.</em>
+</p>
 
 **Conclusión.** El mutex deja entrar a un solo hilo a la vez. El semáforo controla cuántos hilos pasan o en qué orden lo hacen.
 
@@ -290,6 +312,13 @@ python3 -m central.main --modo round_robin --pedidos 4 --generadores 1 --interva
 
 **Resultado esperado:** cada pedido termina con un mensaje como `[GATEWAY] P-0001 -> W1 completado`, y los tiempos quedan en `resultados/resultados_round_robin.csv`. El modo con IA se explica en el [README de la práctica](Unidad_1/APE4/codigo/README.md).
 
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape04.png" alt="El agente de IA asigna cuatro pedidos y los workers los completan" width="760"><br>
+  <em>El agente de IA asigna cuatro pedidos y los workers los completan.</em>
+</p>
+
 **Conclusión.** La IA aporta valor cuando hay muchos pedidos y condiciones variadas. En casos simples, las reglas fijas son suficientes y más rápidas.
 
 ---
@@ -334,6 +363,13 @@ python simulador_sensores.py
 ```
 
 **Resultado esperado:** el suscriptor muestra alertas como `ALERTA: VH-002 temperatura 5.8 °C (máximo 4.0 °C)`, y las colas aparecen en <http://localhost:15672> (usuario `guest`, clave `guest`). Al terminar: `docker compose down`.
+
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape05.png" alt="Colas de alertas y telemetría en el panel de RabbitMQ" width="760"><br>
+  <em>Colas de alertas y telemetría en el panel de RabbitMQ.</em>
+</p>
 
 **Conclusión.** MQTT es ligero y adecuado para sensores. RabbitMQ conviene para el procesamiento interno, porque guarda los mensajes hasta que alguien los consume.
 
@@ -394,6 +430,13 @@ curl http://localhost:8080/api/fleet/status
 
 **Videos de explicación:** [María Chuico](https://youtu.be/AjIIbLktyEg) | [Carlos Granda](https://youtu.be/Sa2Ght43llI) | [Fabricio Ruiz](https://youtu.be/a_-AQZLY45g) | [Juan Veintimilla](https://youtu.be/M5HxXiuAGWU)
 
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape06.png" alt="Respuestas de la API REST del monitoreo de flotas" width="700"><br>
+  <em>Respuestas de la API REST del monitoreo de flotas.</em>
+</p>
+
 **Conclusión.** Al separar el sistema en servicios que se comunican por mensajes, cada parte puede crecer o cambiar sin afectar directamente a las demás.
 
 ---
@@ -415,13 +458,20 @@ curl http://localhost:8080/api/fleet/status
 | **Con espera activa** | Spinlocks | Consume CPU, pero responde rápido si la espera es corta |
 | **Distribuidos** | Lamport y Ricart-Agrawala | Espera los mensajes de los demás nodos |
 
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape07.png" alt="Tabla comparativa de los algoritmos (parte 2), tomada del informe" width="620"><br>
+  <em>Tabla comparativa de los algoritmos (parte 2), tomada del informe.</em>
+</p>
+
 **Conclusión.** En una computadora con varios núcleos conviene el mutex. En un sistema distribuido conviene Ricart-Agrawala, que usa 2(N − 1) mensajes por entrada frente a los 3(N − 1) de Lamport.
 
 ---
 
 ### APE 8: Sincronización de relojes
 
-**Informe:** [APE8_ChuicoMaria.pdf](Unidad_2/APE8/APE8_ChuicoMaria.pdf) | **Código:** [codigo/](Unidad_2/APE8/codigo/) | **Capturas de red:** [capturas/](Unidad_2/APE8/capturas/) | **Fecha:** 17 al 20 de noviembre de 2026
+**Informe:** [APE8_ChuicoMaria.pdf](Unidad_2/APE8/APE8_ChuicoMaria.pdf) | **Código:** [codigo/](Unidad_2/APE8/codigo/) | **Capturas de red:** [capturas/](Unidad_2/APE8/capturas/) | **Video:** [ver en YouTube](https://youtu.be/57WtyCqS4dM) | **Fecha:** 17 al 20 de noviembre de 2026
 
 **Objetivo.** Implementar cuatro algoritmos de sincronización y analizar en Wireshark cómo influye la latencia de la red.
 
@@ -474,6 +524,13 @@ python3 nodo.py --id 3 --local
 | Mensajes de Lamport que cumplen la causalidad | 9 de 9 |
 | RTT promedio de la PC3 por UDP: red normal y con retraso | 0,442 ms y 52,353 ms |
 
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape08.png" alt="Relojes de Lamport: la causalidad se cumple en los 9 mensajes" width="620"><br>
+  <em>Relojes de Lamport: la causalidad se cumple en los 9 mensajes.</em>
+</p>
+
 **Conclusión.** Cristian y Berkeley ajustan la hora, pero su precisión depende de la red. Lamport y los vectores ordenan los eventos, y solo los vectores permiten detectar la concurrencia.
 
 ---
@@ -507,6 +564,13 @@ python3 experimento_inanicion.py B     # el nodo 0 retiene el token
 ```
 
 **Resultado esperado:** en el menú, los nodos entran a la sección crítica de uno en uno. En el modo B del experimento, el nodo 0 entra 12 veces y los nodos 1 y 2 ninguna, lo que demuestra la **inanición**.
+
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape09.png" alt="Servidor centralizado: los nodos entran a la sección crítica de uno en uno" width="700"><br>
+  <em>Servidor centralizado: los nodos entran a la sección crítica de uno en uno.</em>
+</p>
 
 **Conclusión.** El anillo de token es justo solo si todos los nodos respetan su turno.
 
@@ -560,6 +624,13 @@ java Analisis     # comparación con 5, 10, 20 y 50 procesos
 | 20 | 379 | 19 |
 | 50 | 2449 | 49 |
 
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape10.png" alt="Falla del coordinador P5 y elección de P4 con el algoritmo Bully" width="700"><br>
+  <em>Falla del coordinador P5 y elección de P4 con el algoritmo Bully.</em>
+</p>
+
 **Conclusión.** Bully es simple y elige un solo líder, pero en el peor caso los mensajes crecen de forma cuadrática, O(n²).
 
 ---
@@ -602,6 +673,13 @@ java -cp "bin:lib/*" Experimento http://localhost:9107 parte3    # dos nodos biz
 | 7 | 3 | No | 35 % |
 
 Las pruebas usan validación simulada, por lo que no es necesario levantar la plataforma completa.
+
+**Evidencia**
+
+<p align="center">
+  <img src="imagenes/ape11.png" alt="Porcentaje de rondas con consenso correcto según los nodos bizantinos" width="620"><br>
+  <em>Porcentaje de rondas con consenso correcto según los nodos bizantinos.</em>
+</p>
 
 **Conclusión.** Mientras se cumplió N ≥ 3f + 1, el consenso fue correcto en todas las rondas. Al superar ese límite, la confiabilidad cayó de forma brusca.
 
